@@ -1,0 +1,598 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Krishi Saathi - Smart Crop Advisory for Farmers</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* Previous styles remain unchanged */
+        
+        /* Weather Section Styles */
+        .weather {
+            padding: 80px 0;
+            background: linear-gradient(to bottom, #87CEEB, #E4F1FE);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .weather::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: url('https://images.unsplash.com/photo-1504608524841-42fe6f032b4b?ixlib=rb-4.0.3&auto=format&fit=crop&w=1350&q=80') no-repeat center center/cover;
+            opacity: 0.1;
+        }
+        
+        .weather-container {
+            position: relative;
+            z-index: 1;
+        }
+        
+        .weather-card {
+            background: rgba(255, 255, 255, 0.9);
+            border-radius: 15px;
+            padding: 25px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+            margin-bottom: 30px;
+            transition: transform 0.3s ease;
+        }
+        
+        .weather-card:hover {
+            transform: translateY(-5px);
+        }
+        
+        .weather-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+        
+        .location-info {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .location-info i {
+            color: #2e7d32;
+            font-size: 20px;
+        }
+        
+        .refresh-btn {
+            background: #2e7d32;
+            color: white;
+            border: none;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .refresh-btn:hover {
+            background: #1b5e20;
+            transform: rotate(180deg);
+        }
+        
+        .current-weather {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        
+        .weather-icon {
+            font-size: 64px;
+            margin-bottom: 15px;
+            color: #FF9800;
+        }
+        
+        .temperature {
+            font-size: 3rem;
+            font-weight: 700;
+            margin-bottom: 10px;
+            color: #333;
+        }
+        
+        .weather-description {
+            font-size: 1.2rem;
+            color: #666;
+            margin-bottom: 20px;
+        }
+        
+        .weather-details {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 15px;
+            margin-bottom: 25px;
+        }
+        
+        .detail-item {
+            background: #f8f9fa;
+            padding: 15px;
+            border-radius: 10px;
+            text-align: center;
+        }
+        
+        .detail-item i {
+            font-size: 20px;
+            color: #2e7d32;
+            margin-bottom: 8px;
+        }
+        
+        .detail-label {
+            font-size: 0.9rem;
+            color: #666;
+            margin-bottom: 5px;
+        }
+        
+        .detail-value {
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: #333;
+        }
+        
+        .forecast {
+            margin-top: 30px;
+        }
+        
+        .forecast-title {
+            font-size: 1.2rem;
+            margin-bottom: 15px;
+            color: #333;
+            font-weight: 600;
+        }
+        
+        .forecast-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+            gap: 15px;
+        }
+        
+        .forecast-item {
+            background: #f8f9fa;
+            padding: 15px;
+            border-radius: 10px;
+            text-align: center;
+            transition: all 0.3s ease;
+        }
+        
+        .forecast-item:hover {
+            background: #e8f5e9;
+            transform: scale(1.05);
+        }
+        
+        .forecast-day {
+            font-weight: 600;
+            margin-bottom: 10px;
+            color: #333;
+        }
+        
+        .forecast-icon {
+            font-size: 24px;
+            margin-bottom: 10px;
+            color: #FF9800;
+        }
+        
+        .forecast-temp {
+            font-weight: 600;
+            color: #333;
+        }
+        
+        .agro-advisory {
+            background: #e8f5e9;
+            padding: 20px;
+            border-radius: 10px;
+            margin-top: 30px;
+            border-left: 4px solid #2e7d32;
+        }
+        
+        .agro-title {
+            font-size: 1.2rem;
+            margin-bottom: 15px;
+            color: #2e7d32;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .agro-content {
+            color: #333;
+        }
+        
+        .agro-content p {
+            margin-bottom: 10px;
+        }
+        
+        /* Weather Animations */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .weather-card {
+            animation: fadeIn 0.8s ease forwards;
+        }
+        
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+            100% { transform: scale(1); }
+        }
+        
+        .loading {
+            animation: pulse 1.5s infinite;
+            text-align: center;
+            padding: 30px;
+            color: #2e7d32;
+        }
+        
+        /* Responsive adjustments */
+        @media (max-width: 768px) {
+            .weather-details {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            
+            .forecast-container {
+                grid-template-columns: repeat(auto-fit, minmax(100px, 1fr));
+            }
+            
+            .temperature {
+                font-size: 2.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+
+
+    <!-- Previous sections remain unchanged -->
+
+    <!-- Weather Section -->
+    <section class="weather" id="weather-section">
+        <div class="container weather-container">
+            <h2 class="section-title">Farm Weather Intelligence</h2>
+            
+            <div class="weather-card">
+                <div class="weather-header">
+                    <div class="location-info">
+                        <i class="fas fa-map-marker-alt"></i>
+                        <div>
+                            <h3 id="location-name">Detecting your location...</h3>
+                            <p id="current-date"></p>
+                        </div>
+                    </div>
+                    <button class="refresh-btn" id="refresh-weather">
+                        <i class="fas fa-sync-alt"></i>
+                    </button>
+                </div>
+                
+                <div id="weather-loading" class="loading">
+                    <i class="fas fa-spinner fa-spin"></i>
+                    <p>Getting weather data for your farm...</p>
+                </div>
+                
+                <div id="weather-content" style="display: none;">
+                    <div class="current-weather">
+                        <div class="weather-icon" id="weather-icon">
+                            <i class="fas fa-sun"></i>
+                        </div>
+                        <div class="temperature" id="current-temp">--°C</div>
+                        <div class="weather-description" id="weather-desc">--</div>
+                    </div>
+                    
+                    <div class="weather-details">
+                        <div class="detail-item">
+                            <i class="fas fa-wind"></i>
+                            <div class="detail-label">Wind Speed</div>
+                            <div class="detail-value" id="wind-speed">-- km/h</div>
+                        </div>
+                        <div class="detail-item">
+                            <i class="fas fa-tint"></i>
+                            <div class="detail-label">Humidity</div>
+                            <div class="detail-value" id="humidity">--%</div>
+                        </div>
+                        <div class="detail-item">
+                            <i class="fas fa-compress-arrows-alt"></i>
+                            <div class="detail-label">Pressure</div>
+                            <div class="detail-value" id="pressure">-- hPa</div>
+                        </div>
+                        <div class="detail-item">
+                            <i class="fas fa-eye"></i>
+                            <div class="detail-label">Visibility</div>
+                            <div class="detail-value" id="visibility">-- km</div>
+                        </div>
+                    </div>
+                    
+                    <div class="forecast">
+                        <h3 class="forecast-title">5-Day Forecast</h3>
+                        <div class="forecast-container" id="forecast-container">
+                            <!-- Forecast items will be inserted here by JavaScript -->
+                        </div>
+                    </div>
+                    
+                    <div class="agro-advisory">
+                        <h3 class="agro-title">
+                            <i class="fas fa-seedling"></i>
+                            Farming Advisory
+                        </h3>
+                        <div class="agro-content" id="agro-advisory-content">
+                            <p>Weather data loading... agricultural advice will appear here.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="weather-card">
+                <h3 style="margin-bottom: 15px; display: flex; align-items: center; gap: 10px;">
+                    <i class="fas fa-cloud-sun-rain"></i>
+                    Advanced Weather Metrics
+                </h3>
+                
+                <div class="weather-details">
+                    <div class="detail-item">
+                        <i class="fas fa-temperature-low"></i>
+                        <div class="detail-label">Feels Like</div>
+                        <div class="detail-value" id="feels-like">--°C</div>
+                    </div>
+                    <div class="detail-item">
+                        <i class="fas fa-sun"></i>
+                        <div class="detail-label">UV Index</div>
+                        <div class="detail-value" id="uv-index">--</div>
+                    </div>
+                    <div class="detail-item">
+                        <i class="fas fa-cloud-rain"></i>
+                        <div class="detail-label">Rain Chance</div>
+                        <div class="detail-value" id="rain-chance">--%</div>
+                    </div>
+                    <div class="detail-item">
+                        <i class="fas fa-moon"></i>
+                        <div class="detail-label">Sunset</div>
+                        <div class="detail-value" id="sunset">--:--</div>
+                    </div>
+                </div>
+                
+                <div class="agro-advisory">
+                    <h3 class="agro-title">
+                        <i class="fas fa-cloud-sun"></i>
+                        Microclimate Alert
+                    </h3>
+                    <div class="agro-content" id="microclimate-alert">
+                        <p>No alerts at the moment. Conditions are favorable for most crops.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Previous sections remain unchanged -->
+
+    <script>
+        // Previous JavaScript code remains unchanged
+        
+        // Weather functionality
+        document.addEventListener('DOMContentLoaded', function() {
+            // Set current date
+            const now = new Date();
+            const options = { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' };
+            document.getElementById('current-date').textContent = now.toLocaleDateString('en-US', options);
+            
+            // Get weather data
+            const refreshBtn = document.getElementById('refresh-weather');
+            const weatherLoading = document.getElementById('weather-loading');
+            const weatherContent = document.getElementById('weather-content');
+            
+            refreshBtn.addEventListener('click', getWeatherData);
+            
+            // Initialize weather data
+            getWeatherData();
+            
+            function getWeatherData() {
+                weatherLoading.style.display = 'block';
+                weatherContent.style.display = 'none';
+                
+                // Get user's location first
+                if (navigator.geolocation) {
+                    navigator.geolocation.getCurrentPosition(
+                        position => {
+                            const lat = position.coords.latitude;
+                            const lon = position.coords.longitude;
+                            
+                            // In a real implementation, you would call a weather API here
+                            // For demonstration, we'll use mock data
+                            simulateWeatherAPI(lat, lon);
+                        },
+                        error => {
+                            console.error('Error getting location:', error);
+                            // Use default location if GPS fails
+                            simulateWeatherAPI(28.6139, 77.2090); // Default to Delhi
+                        }
+                    );
+                } else {
+                    alert('Geolocation is not supported by this browser.');
+                    // Use default location
+                    simulateWeatherAPI(28.6139, 77.2090); // Default to Delhi
+                }
+            }
+            
+            function simulateWeatherAPI(lat, lon) {
+                // Simulate API call delay
+                setTimeout(() => {
+                    // Mock weather data - in a real app, this would come from a weather API
+                    const mockWeatherData = {
+                        location: getLocationName(lat, lon),
+                        current: {
+                            temp: 27.5,
+                            feels_like: 29.5,
+                            humidity: 65,
+                            pressure: 1013,
+                            wind_speed: 12.5,
+                            visibility: 10,
+                            weather: [{ main: 'Clouds', description: 'scattered clouds', icon: '03d' }],
+                            uv_index: 6.5,
+                            rain_chance: 30,
+                            sunset: '18:45'
+                        },
+                        forecast: [
+                            { day: 'Today', icon: '03d', temp: { max: 29, min: 22 }, rain: 30 },
+                            { day: 'Tomorrow', icon: '10d', temp: { max: 27, min: 21 }, rain: 60 },
+                            { day: getDayName(2), icon: '01d', temp: { max: 31, min: 23 }, rain: 10 },
+                            { day: getDayName(3), icon: '02d', temp: { max: 30, min: 24 }, rain: 20 },
+                            { day: getDayName(4), icon: '04d', temp: { max: 28, min: 22 }, rain: 40 }
+                        ]
+                    };
+                    
+                    updateWeatherUI(mockWeatherData);
+                    
+                    // Hide loading, show content
+                    weatherLoading.style.display = 'none';
+                    weatherContent.style.display = 'block';
+                    
+                }, 1500); // Simulate network delay
+            }
+            
+            function getLocationName(lat, lon) {
+                // Simple approximation - in a real app, you'd use reverse geocoding
+                if (lat > 28.0 && lat < 29.0 && lon > 76.0 && lon < 78.0) return 'Delhi, India';
+                if (lat > 18.0 && lat < 19.0 && lon > 72.0 && lon < 73.0) return 'Mumbai, India';
+                if (lat > 12.0 && lat < 13.0 && lon > 77.0 && lon < 78.0) return 'Bengaluru, India';
+                if (lat > 22.0 && lat < 23.0 && lon > 88.0 && lon < 89.0) return 'Kolkata, India';
+                if (lat > 13.0 && lat < 14.0 && lon > 80.0 && lon < 81.0) return 'Chennai, India';
+                return 'Your Farm Location';
+            }
+            
+            function getDayName(offset) {
+                const days = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
+                const today = new Date().getDay();
+                return days[(today + offset) % 7];
+            }
+            
+            function updateWeatherUI(data) {
+                // Update location
+                document.getElementById('location-name').textContent = data.location;
+                
+                // Update current weather
+                document.getElementById('current-temp').textContent = `${data.current.temp}°C`;
+                document.getElementById('weather-desc').textContent = data.current.weather[0].description;
+                document.getElementById('weather-icon').innerHTML = getWeatherIcon(data.current.weather[0].icon);
+                
+                // Update details
+                document.getElementById('wind-speed').textContent = `${data.current.wind_speed} km/h`;
+                document.getElementById('humidity').textContent = `${data.current.humidity}%`;
+                document.getElementById('pressure').textContent = `${data.current.pressure} hPa`;
+                document.getElementById('visibility').textContent = `${data.current.visibility} km`;
+                
+                // Update advanced metrics
+                document.getElementById('feels-like').textContent = `${data.current.feels_like}°C`;
+                document.getElementById('uv-index').textContent = data.current.uv_index;
+                document.getElementById('rain-chance').textContent = `${data.current.rain_chance}%`;
+                document.getElementById('sunset').textContent = data.current.sunset;
+                
+                // Update forecast
+                const forecastContainer = document.getElementById('forecast-container');
+                forecastContainer.innerHTML = '';
+                
+                data.forecast.forEach(day => {
+                    const forecastItem = document.createElement('div');
+                    forecastItem.className = 'forecast-item';
+                    forecastItem.innerHTML = `
+                        <div class="forecast-day">${day.day}</div>
+                        <div class="forecast-icon">${getWeatherIcon(day.icon)}</div>
+                        <div class="forecast-temp">${day.temp.max}°/${day.temp.min}°</div>
+                        <div style="font-size: 0.8rem; margin-top: 5px;">
+                            <i class="fas fa-cloud-rain"></i> ${day.rain}%
+                        </div>
+                    `;
+                    forecastContainer.appendChild(forecastItem);
+                });
+                
+                // Update agricultural advisory based on weather
+                updateAgriculturalAdvisory(data);
+            }
+            
+            function getWeatherIcon(iconCode) {
+                const iconMap = {
+                    '01d': '<i class="fas fa-sun" style="color: #FFD700;"></i>',
+                    '01n': '<i class="fas fa-moon" style="color: #333;"></i>',
+                    '02d': '<i class="fas fa-cloud-sun" style="color: #FFA500;"></i>',
+                    '02n': '<i class="fas fa-cloud-moon" style="color: #666;"></i>',
+                    '03d': '<i class="fas fa-cloud" style="color: #888;"></i>',
+                    '03n': '<i class="fas fa-cloud" style="color: #555;"></i>',
+                    '04d': '<i class="fas fa-cloud" style="color: #777;"></i>',
+                    '04n': '<i class="fas fa-cloud" style="color: #555;"></i>',
+                    '09d': '<i class="fas fa-cloud-showers-heavy" style="color: #4682B4;"></i>',
+                    '09n': '<i class="fas fa-cloud-showers-heavy" style="color: #36648B;"></i>',
+                    '10d': '<i class="fas fa-cloud-sun-rain" style="color: #4682B4;"></i>',
+                    '10n': '<i class="fas fa-cloud-moon-rain" style="color: #36648B;"></i>',
+                    '11d': '<i class="fas fa-bolt" style="color: #FFD700;"></i>',
+                    '11n': '<i class="fas fa-bolt" style="color: #FFD700;"></i>',
+                    '13d': '<i class="fas fa-snowflake" style="color: #87CEEB;"></i>',
+                    '13n': '<i class="fas fa-snowflake" style="color: #87CEEB;"></i>',
+                    '50d': '<i class="fas fa-smog" style="color: #A9A9A9;"></i>',
+                    '50n': '<i class="fas fa-smog" style="color: #696969;"></i>'
+                };
+                
+                return iconMap[iconCode] || '<i class="fas fa-cloud" style="color: #888;"></i>';
+            }
+            
+            function updateAgriculturalAdvisory(weatherData) {
+                const advisoryContent = document.getElementById('agro-advisory-content');
+                const microclimateAlert = document.getElementById('microclimate-alert');
+                
+                let advisoryHTML = '';
+                let alertHTML = '';
+                
+                const temp = weatherData.current.temp;
+                const humidity = weatherData.current.humidity;
+                const rainChance = weatherData.current.rain_chance;
+                const windSpeed = weatherData.current.wind_speed;
+                
+                // Agricultural advice based on conditions
+                if (rainChance > 60) {
+                    advisoryHTML += '<p><i class="fas fa-cloud-rain" style="color: #4682B4;"></i> <strong>High chance of rain:</strong> Postpone fertilizer application and harvesting activities.</p>';
+                    alertHTML += '<p><i class="fas fa-exclamation-triangle" style="color: #FF8C00;"></i> <strong>Rain Alert:</strong> Protect harvested crops from moisture.</p>';
+                }
+                
+                if (temp > 35) {
+                    advisoryHTML += '<p><i class="fas fa-temperature-high" style="color: #FF4500;"></i> <strong>High temperatures:</strong> Increase irrigation frequency for moisture-sensitive crops.</p>';
+                    alertHTML += '<p><i class="fas fa-exclamation-triangle" style="color: #FF4500;"></i> <strong>Heat Stress Alert:</strong> Young seedlings may need shading.</p>';
+                } else if (temp < 15) {
+                    advisoryHTML += '<p><i class="fas fa-temperature-low" style="color: #1E90FF;"></i> <strong>Cool conditions:</strong> Growth may slow down. Consider protective measures for sensitive crops.</p>';
+                }
+                
+                if (windSpeed > 20) {
+                    advisoryHTML += '<p><i class="fas fa-wind" style="color: #708090;"></i> <strong>Windy conditions:</strong> Newly transplanted crops may need protection from wind damage.</p>';
+                    alertHTML += '<p><i class="fas fa-exclamation-triangle" style="color: #708090;"></i> <strong>Wind Alert:</strong> Secure temporary structures and young plants.</p>';
+                }
+                
+                if (humidity > 80) {
+                    advisoryHTML += '<p><i class="fas fa-tint" style="color: #4682B4;"></i> <strong>High humidity:</strong> Monitor for fungal diseases. Ensure proper spacing for air circulation.</p>';
+                }
+                
+                if (advisoryHTML === '') {
+                    advisoryHTML = '<p><i class="fas fa-check-circle" style="color: #2E8B57;"></i> Weather conditions are favorable for most farming activities.</p>';
+                }
+                
+                if (alertHTML === '') {
+                    alertHTML = '<p><i class="fas fa-check-circle" style="color: #2E8B57;"></i> No weather alerts. Conditions are stable for farming operations.</p>';
+                }
+                
+                // Add general advice
+                advisoryHTML += '<p><i class="fas fa-seedling" style="color: #2E8B57;"></i> <strong>General advice:</strong> This is a good time for weeding and soil preparation activities.</p>';
+                
+                advisoryContent.innerHTML = advisoryHTML;
+                microclimateAlert.innerHTML = alertHTML;
+            }
+        });
+    </script>
+</body>
+</html>

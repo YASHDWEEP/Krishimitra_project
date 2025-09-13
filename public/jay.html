@@ -1,0 +1,943 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Krishi Saathi - Smart Crop Advisory for Farmers</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Poppins', sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background-color: #f5f7f9;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        /* Header Styles */
+        header {
+            background: linear-gradient(to right, #2e7d32, #4caf50);
+            color: white;
+            padding: 15px 0;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
+        
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .logo i {
+            font-size: 28px;
+        }
+        
+        .logo h1 {
+            font-size: 24px;
+            font-weight: 600;
+        }
+        
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 25px;
+        }
+        
+        nav a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            transition: all 0.3s ease;
+        }
+        
+        nav a:hover {
+            color: #e8f5e9;
+        }
+        
+        .language-selector {
+            background: rgba(255, 255, 255, 0.2);
+            padding: 8px 15px;
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            cursor: pointer;
+        }
+        
+        /* Hero Section */
+        .hero {
+            background: url('https://images.unsplash.com/photo-1530836369250-ef72a3f5cda8?ixlib=rb-4.0.3&auto=format&fit=crop&w=1350&q=80') no-repeat center center/cover;
+            padding: 80px 0;
+            color: white;
+            text-align: center;
+            position: relative;
+        }
+        
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.5);
+        }
+        
+        .hero-content {
+            position: relative;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        .hero h2 {
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+            font-weight: 700;
+        }
+        
+        .hero p {
+            font-size: 1.2rem;
+            margin-bottom: 30px;
+        }
+        
+        .cta-button {
+            display: inline-block;
+            background: #ff9800;
+            color: white;
+            padding: 12px 30px;
+            border-radius: 30px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 1.1rem;
+            transition: all 0.3s ease;
+        }
+        
+        .cta-button:hover {
+            background: #f57c00;
+            transform: translateY(-3px);
+        }
+        
+        /* Features Section */
+        .features {
+            padding: 80px 0;
+            background: white;
+        }
+        
+        .section-title {
+            text-align: center;
+            margin-bottom: 50px;
+            color: #2e7d32;
+            font-size: 2rem;
+            font-weight: 700;
+        }
+        
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+        
+        .feature-card {
+            background: #f8f9fa;
+            border-radius: 10px;
+            padding: 25px;
+            text-align: center;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            transition: all 0.3s ease;
+        }
+        
+        .feature-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+        }
+        
+        .feature-icon {
+            background: #e8f5e9;
+            width: 70px;
+            height: 70px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 20px;
+            color: #2e7d32;
+            font-size: 24px;
+        }
+        
+        .feature-card h3 {
+            margin-bottom: 15px;
+            color: #333;
+        }
+        
+        /* Advisory Section */
+        .advisory {
+            padding: 80px 0;
+            background: #e8f5e9;
+        }
+        
+        .advisory-container {
+            display: flex;
+            gap: 40px;
+            align-items: center;
+        }
+        
+        .advisory-image {
+            flex: 1;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+        }
+        
+        .advisory-image img {
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+        
+        .advisory-content {
+            flex: 1;
+        }
+        
+        .advisory-content h2 {
+            color: #2e7d32;
+            margin-bottom: 20px;
+            font-size: 2rem;
+        }
+        
+        .input-group {
+            margin-bottom: 20px;
+        }
+        
+        .input-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 500;
+        }
+        
+        .input-group select, .input-group input {
+            width: 100%;
+            padding: 12px 15px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            font-family: 'Poppins', sans-serif;
+        }
+        
+        .analyze-btn {
+            background: #2e7d32;
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            border-radius: 5px;
+            font-family: 'Poppins', sans-serif;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .analyze-btn:hover {
+            background: #1b5e20;
+        }
+        
+        /* Soil Analysis Section */
+        .soil-analysis {
+            padding: 80px 0;
+            background: white;
+        }
+        
+        .analysis-container {
+            display: flex;
+            gap: 40px;
+        }
+        
+        .upload-area {
+            flex: 1;
+            border: 2px dashed #2e7d32;
+            border-radius: 10px;
+            padding: 30px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .upload-area:hover {
+            background: #e8f5e9;
+        }
+        
+        .upload-icon {
+            font-size: 50px;
+            color: #2e7d32;
+            margin-bottom: 20px;
+        }
+        
+        .analysis-result {
+            flex: 1;
+            background: #f8f9fa;
+            border-radius: 10px;
+            padding: 30px;
+        }
+        
+        .result-placeholder {
+            text-align: center;
+            color: #6c757d;
+        }
+        
+        /* Animation for soil analysis */
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+            100% { transform: scale(1); }
+        }
+        
+        .analyzing {
+            animation: pulse 1.5s infinite;
+            text-align: center;
+            color: #2e7d32;
+            font-weight: 500;
+        }
+        
+        /* Chatbot Section */
+        .chatbot {
+            padding: 80px 0;
+            background: white;
+        }
+        
+        .chatbot-container {
+            display: flex;
+            gap: 40px;
+        }
+        
+        .chatbot-interface {
+            flex: 1;
+            background: #f8f9fa;
+            border-radius: 10px;
+            padding: 20px;
+            height: 400px;
+            display: flex;
+            flex-direction: column;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+        }
+        
+        .chat-messages {
+            flex: 1;
+            overflow-y: auto;
+            padding: 15px;
+            background: white;
+            border-radius: 8px;
+            margin-bottom: 15px;
+        }
+        
+        .message {
+            margin-bottom: 15px;
+            padding: 10px 15px;
+            border-radius: 8px;
+            max-width: 80%;
+        }
+        
+        .bot-message {
+            background: #e8f5e9;
+            align-self: flex-start;
+        }
+        
+        .user-message {
+            background: #bbdefb;
+            align-self: flex-end;
+            margin-left: auto;
+        }
+        
+        .chat-input {
+            display: flex;
+            gap: 10px;
+        }
+        
+        .chat-input input {
+            flex: 1;
+            padding: 12px 15px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            font-family: 'Poppins', sans-serif;
+        }
+        
+        .voice-btn {
+            background: #ff9800;
+            color: white;
+            border: none;
+            width: 45px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+        }
+        
+        /* Voice Guide Section */
+        .voice-guide {
+            padding: 80px 0;
+            background: #e8f5e9;
+        }
+        
+        .guide-container {
+            display: flex;
+            gap: 40px;
+            align-items: center;
+        }
+        
+        .guide-player {
+            flex: 1;
+            background: white;
+            border-radius: 10px;
+            padding: 30px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+        }
+        
+        .player-controls {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin-top: 30px;
+        }
+        
+        .control-btn {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            background: #2e7d32;
+            color: white;
+            border: none;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 20px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .control-btn:hover {
+            background: #1b5e20;
+            transform: scale(1.1);
+        }
+        
+        /* Footer */
+        footer {
+            background: #333;
+            color: white;
+            padding: 50px 0 20px;
+        }
+        
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+            margin-bottom: 30px;
+        }
+        
+        .footer-section h3 {
+            margin-bottom: 20px;
+            font-size: 1.2rem;
+        }
+        
+        .footer-section p {
+            margin-bottom: 10px;
+        }
+        
+        .footer-bottom {
+            text-align: center;
+            padding-top: 20px;
+            border-top: 1px solid #555;
+        }
+        
+        /* Animation for voice guide */
+        @keyframes wave {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.2); }
+            100% { transform: scale(1); }
+        }
+        
+        .listening .control-btn {
+            animation: wave 1s infinite;
+            background: #ff9800;
+        }
+        
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .header-content {
+                flex-direction: column;
+                gap: 15px;
+            }
+            
+            nav ul {
+                gap: 15px;
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+            
+            .hero h2 {
+                font-size: 2rem;
+            }
+            
+            .advisory-container, .chatbot-container, .analysis-container, .guide-container {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container header-content">
+            <div class="logo">
+                <i class="fas fa-seedling"></i>
+                <h1>KrishiMitra </h1>
+            </div>
+            <nav>
+                <ul> 
+                    <li><a href="chatai.html">chat with ai</a></li>
+                    <li><a href="#">Advisory</a></li>
+                    <li><a href="pesetde.html">Pest Detection</a></li>
+                    <li><a href="market.html">Market Prices</a></li>
+                    <li><a href="whether.html">Weather</a></li>
+                </ul>
+            </nav>
+            <div class="language-selector">
+                <i class="fas fa-globe"></i>
+                <span>English</span>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container hero-content">
+            <h2>Smart Crop Advisory for Small and Marginal Farmers</h2>
+            <p>Get personalized, AI-powered advice for crop selection, pest control, and fertilizer use in your local language</p>
+            <a href="ai.html" class="cta-button">Get Started</a>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="features">
+        <div class="container">
+            <h2 class="section-title">Our Features</h2>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-seedling"></i>
+                    </div>
+                    <h3>Crop Advisory</h3>
+                    <p>Get personalized recommendations for crop selection based on soil type, weather, and market trends</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-bug"></i>
+                    </div>
+                    <h3>Pest Detection</h3>
+                    <p>Upload images of affected crops to identify pests and diseases and get treatment solutions</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-cloud-sun"></i>
+                    </div>
+                    <h3>Weather Alerts</h3>
+                    <p>Receive real-time weather updates and predictive insights for your location</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-rupee-sign"></i>
+                    </div>
+                    <h3>Market Prices</h3>
+                    <p>Track current market prices for your produce and get the best deals</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-language"></i>
+                    </div>
+                    <h3>Multilingual Support</h3>
+                    <p>Access information in your local language with voice support for low literacy users</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-mobile-alt"></i>
+                    </div>
+                    <h3>Easy to Use</h3>
+                    <p>Simple interface designed specifically for farmers with low digital literacy</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Advisory Section -->
+    <section class="advisory">
+        <div class="container">
+            <h2 class="section-title">Crop Advisory System</h2>
+            <div class="advisory-container">
+                <div class="advisory-image">
+                    <img src="farem.webp" alt="Farmers discussing crop advisory">
+                </div>
+                <div class="advisory-content">
+                    <h2>Get Personalized Crop Advice</h2>
+                    <div class="input-group">
+                        <label for="soil-type">Soil Type</label>
+                        <select id="soil-type">
+                            <option value="">Select Soil Type</option>
+                            <option value="alluvial">Alluvial Soil</option>
+                            <option value="black">Black Soil</option>
+                            <option value="red">Red Soil</option>
+                            <option value="laterite">Laterite Soil</option>
+                            <option value="mountain">Mountain Soil</option>
+                        </select>
+                    </div>
+                    <div class="input-group">
+                        <label for="crop">Select Crop</label>
+                        <select id="crop">
+                            <option value="">Select Crop</option>
+                            <option value="wheat">Wheat</option>
+                            <option value="rice">Rice</option>
+                            <option value="sugarcane">Sugarcane</option>
+                            <option value="cotton">Cotton</option>
+                            <option value="corn">Corn</option>
+                        </select>
+                    </div>
+                    <div class="input-group">
+                        <label for="location">Location</label>
+                        <input type="text" id="location" placeholder="Enter your location">
+                    </div>
+                    <button class="analyze-btn" id="analyze-btn">Analyze & Get Recommendations</button>
+                    
+                    <!-- Results Container -->
+                    <div id="recommendation-results" style="display: none; margin-top: 20px; padding: 15px; background: #f8f9fa; border-radius: 8px;">
+                        <h3>Recommendations for <span id="selected-crop"></span></h3>
+                        <p><strong>Best Soil:</strong> <span id="best-soil"></span></p>
+                        <p><strong>Fertilizer Requirements:</strong> <span id="fertilizer"></span></p>
+                        <p><strong>Water Needs:</strong> <span id="water-needs"></span></p>
+                        <p><strong>Planting Season:</strong> <span id="planting-season"></span></p>
+                        <p><strong>Yield Potential:</strong> <span id="yield-potential"></span></p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Soil Analysis Section -->
+    <section class="soil-analysis">
+        <div class="container">
+            <h2 class="section-title">Soil Analysis with AI</h2>
+            <div class="analysis-container">
+                <div class="upload-area" id="upload-area">
+                    <div class="upload-icon">
+                        <i class="fas fa-cloud-upload-alt"></i>
+                    </div>
+                    <h3>Upload Soil Image</h3>
+                    <p>Click here or drag and drop an image of your soil</p>
+                    <input type="file" id="soil-upload" accept="image/*" style="display: none;">
+                </div>
+                <div class="analysis-result">
+                    <div class="result-placeholder" id="result-placeholder">
+                        <i class="fas fa-microscope" style="font-size: 50px; margin-bottom: 20px;"></i>
+                        <h3>Soil Analysis Results</h3>
+                        <p>Upload a soil image to get AI-powered analysis and recommendations</p>
+                    </div>
+                    <div id="analysis-results" style="display: none;">
+                        <h3>Soil Analysis Results</h3>
+                        <p><strong>Soil Type:</strong> <span id="detected-soil-type"></span></p>
+                        <p><strong>Recommended Crops:</strong> <span id="recommended-crops"></span></p>
+                        <p><strong>Nutrient Levels:</strong> <span id="nutrient-levels"></span></p>
+                        <p><strong>pH Level:</strong> <span id="ph-level"></span></p>
+                        <p><strong>Improvement Suggestions:</strong> <span id="improvement-suggestions"></span></p>
+                    </div>
+                    <div id="analyzing" class="analyzing" style="display: none;">
+                        <i class="fas fa-spinner fa-spin"></i>
+                        <p>Analyzing soil image...</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Voice Guide Section -->
+    <section class="voice-guide">
+        <div class="container">
+            <h2 class="section-title">Voice Guidance in Hindi</h2>
+            <div class="guide-container">
+                <div class="guide-player">
+                    <h3>How to Grow <span id="guide-crop">Tomatoes</span></h3>
+                    <p>Click the play button to listen to step-by-step instructions in Hindi</p>
+                    <div class="player-controls">
+                        <button class="control-btn" id="play-btn">
+                            <i class="fas fa-play"></i>
+                        </button>
+                        <button class="control-btn" id="pause-btn">
+                            <i class="fas fa-pause"></i>
+                        </button>
+                        <button class="control-btn" id="restart-btn">
+                            <i class="fas fa-redo"></i>
+                        </button>
+                    </div>
+                    <div id="guide-status" style="text-align: center; margin-top: 20px;">
+                        Ready to play guidance
+                    </div>
+                </div>
+                <div class="advisory-content">
+                    <h2>Step-by-Step Guide</h2>
+                    <div class="input-group">
+                        <label for="crop-select">Select Crop for Voice Guide</label>
+                        <select id="crop-select">
+                            <option value="tomato">Tomato</option>
+                            <option value="wheat">Wheat</option>
+                            <option value="rice">Rice</option>
+                            <option value="potato">Potato</option>
+                            <option value="cotton">Cotton</option>
+                        </select>
+                    </div>
+                    <div id="guide-text">
+                        <p><strong>Step 1:</strong> भूमि की तैयारी - गहरी जुताई करें और मिट्टी को भुरभुरा बनाएं</p>
+                        <p><strong>Step 2:</strong> बीज बोना - १०-१५ सेमी की दूरी पर बीज बोएं</p>
+                        <p><strong>Step 3:</strong> पानी देना - नमी बनाए रखें लेकिन जल भराव न होने दें</p>
+                        <p><strong>Step 4:</strong> खाद डालना - जैविक खाद और एनपीके का उपयोग करें</p>
+                        <p><strong>Step 5:</strong> कीट नियंत्रण - प्राकृतिक कीटनाशकों का उपयोग करें</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Chatbot Section -->
+    <section class="chatbot">
+        <div class="container">
+            <h2 class="section-title">Chat with Krishi Saathi</h2>
+            <div class="chatbot-container">
+                <div class="chatbot-interface">
+                    <div class="chat-messages">
+                        <div class="message bot-message">
+                            Hello! I'm Krishi Saathi. How can I help you with your farming questions today?
+                        </div>
+                        <div class="message user-message">
+                            How do I grow tomatoes in black soil?
+                        </div>
+                        <div class="message bot-message">
+                            For growing tomatoes in black soil, ensure proper drainage and add organic matter. The soil pH should be between 6.0-6.8. Use 15-20 kg of well-decomposed FYM per hectare during preparation.
+                        </div>
+                    </div>
+                    <div class="chat-input">
+                        <input type="text" placeholder="Type your question here...">
+                        <button class="voice-btn" id="chat-voice-btn"><i class="fas fa-microphone"></i></button>
+                    </div>
+                </div>
+                <div class="advisory-content">
+                    <h2>Voice Assistance in Hindi</h2>
+                    <p>Click the microphone button to ask questions in Hindi and get voice responses on how to grow specific crops.</p>
+                    <div class="input-group">
+                        <label for="crop-select-chat">Select Crop for Detailed Guide</label>
+                        <select id="crop-select-chat">
+                            <option value="">Select Crop</option>
+                            <option value="tomato">Tomato</option>
+                            <option value="wheat">Wheat</option>
+                            <option value="rice">Rice</option>
+                            <option value="potato">Potato</option>
+                        </select>
+                    </div>
+                    <button class="analyze-btn" id="voice-guide-btn">Play Voice Guide</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>Krishi Saathi</h3>
+                    <p>Empowering small and marginal farmers with AI-based advisory services for better crop yield and sustainable farming practices.</p>
+                </div>
+                <div class="footer-section">
+                    <h3>Quick Links</h3>
+                    <p><a href="#" style="color: #fff;">Home</a></p>
+                    <p><a href="#" style="color: #fff;">Crop Advisory</a></p>
+                    <p><a href="#" style="color: #fff;">Pest Detection</a></p>
+                    <p><a href="#" style="color: #fff;">Market Prices</a></p>
+                </div>
+                <div class="footer-section">
+                    <h3>Contact Us</h3>
+                    <p><i class="fas fa-phone"></i> +91 1800-123-4567</p>
+                    <p><i class="fas fa-envelope"></i> support@krishisaathi.com</p>
+                    <p><i class="fas fa-map-marker-alt"></i> New Delhi, India</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2023 Krishi Saathi. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Chatbot functionality
+        document.addEventListener('DOMContentLoaded', function() {
+            const chatInput = document.querySelector('.chat-input input');
+            const chatMessages = document.querySelector('.chat-messages');
+            const voiceBtn = document.getElementById('chat-voice-btn');
+            
+            chatInput.addEventListener('keypress', function(e) {
+                if (e.key === 'Enter' && this.value.trim() !== '') {
+                    addMessage(this.value, 'user');
+                    
+                    // Simulate bot response after a short delay
+                    setTimeout(() => {
+                        addMessage(getBotResponse(this.value), 'bot');
+                    }, 1000);
+                    
+                    this.value = '';
+                }
+            });
+            
+            voiceBtn.addEventListener('click', function() {
+                this.classList.toggle('listening');
+                if (this.classList.contains('listening')) {
+                    // Start listening
+                    addMessage("Listening... Speak now", 'bot');
+                    
+                    // Simulate voice response after a short delay
+                    setTimeout(() => {
+                        addMessage('मैं हिंदी में सहायता प्रदान कर सकता हूं। आप किस फसल के बारे में जानना चाहते हैं?', 'bot');
+                    }, 2000);
+                } else {
+                    // Stop listening
+                    addMessage("Stopped listening", 'bot');
+                }
+            });
+            
+            function addMessage(text, sender) {
+                const messageDiv = document.createElement('div');
+                messageDiv.classList.add('message');
+                messageDiv.classList.add(sender === 'bot' ? 'bot-message' : 'user-message');
+                messageDiv.textContent = text;
+                
+                chatMessages.appendChild(messageDiv);
+                chatMessages.scrollTop = chatMessages.scrollHeight;
+            }
+            
+            function getBotResponse(input) {
+                input = input.toLowerCase();
+                
+                if (input.includes('tomato') || input.includes('टमाटर')) {
+                    return "For tomatoes, ensure well-drained soil with pH 6.0-6.8. Space plants 60-90 cm apart. Water regularly but avoid waterlogging. Use balanced fertilizer (N:P:K = 10:10:10).";
+                } else if (input.includes('wheat') || input.includes('गेहूं')) {
+                    return "For wheat cultivation, well-drained loamy soil is ideal. Sow in November-December. Use 100 kg nitrogen, 50 kg phosphorus, and 40 kg potassium per hectare.";
+                } else if (input.includes('rice') || input.includes('चावल')) {
+                    return "Rice requires clayey or loamy soil that retains water. Flood the field 2-3 days before transplanting. Use 120:60:40 kg/ha of N:P:K.";
+                } else if (input.includes('urea') || input.includes('यूरिया')) {
+                    return "Urea should be applied at 100-150 kg per hectare for most crops. Apply in split doses and incorporate into soil to prevent nitrogen loss.";
+                } else {
+                    return "I can help with information about crop cultivation, soil management, pest control, and fertilizer usage. What would you like to know?";
+                }
+            }
+            
+            // Soil upload functionality
+            const uploadArea = document.getElementById('upload-area');
+            const soilUpload = document.getElementById('soil-upload');
+            const resultPlaceholder = document.getElementById('result-placeholder');
+            const analysisResults = document.getElementById('analysis-results');
+            const analyzing = document.getElementById('analyzing');
+            
+            uploadArea.addEventListener('click', function() {
+                soilUpload.click();
+            });
+            
+            soilUpload.addEventListener('change', function() {
+                if (this.files && this.files[0]) {
+                    // Show analyzing message
+                    resultPlaceholder.style.display = 'none';
+                    analyzing.style.display = 'block';
+                    
+                    // Simulate analysis after a delay
+                    setTimeout(() => {
+                        analyzing.style.display = 'none';
+                        analysisResults.style.display = 'block';
+                        
+                        // Set sample results
+                        document.getElementById('detected-soil-type').textContent = 'Black Soil';
+                        document.getElementById('recommended-crops').textContent = 'Cotton, Wheat, Soybean';
+                        document.getElementById('nutrient-levels').textContent = 'Nitrogen: Medium, Phosphorus: High, Potassium: Medium';
+                        document.getElementById('ph-level').textContent = '7.2 (Neutral)';
+                        document.getElementById('improvement-suggestions').textContent = 'Add organic compost to improve water retention';
+                    }, 3000);
+                }
+            });
+            
+            // Voice guide functionality
+            const playBtn = document.getElementById('play-btn');
+            const pauseBtn = document.getElementById('pause-btn');
+            const restartBtn = document.getElementById('restart-btn');
+            const guideStatus = document.getElementById('guide-status');
+            const cropSelect = document.getElementById('crop-select');
+            
+            playBtn.addEventListener('click', function() {
+                guideStatus.innerHTML = '<i class="fas fa-play"></i> Playing Hindi guide for ' + cropSelect.options[cropSelect.selectedIndex].text;
+            });
+            
+            pauseBtn.addEventListener('click', function() {
+                guideStatus.innerHTML = '<i class="fas fa-pause"></i> Guide paused';
+            });
+            
+            restartBtn.addEventListener('click', function() {
+                guideStatus.innerHTML = '<i class="fas fa-redo"></i> Restarting guide for ' + cropSelect.options[cropSelect.selectedIndex].text;
+            });
+            
+            // Analyze button functionality
+            const analyzeBtn = document.getElementById('analyze-btn');
+            const recommendationResults = document.getElementById('recommendation-results');
+            
+            analyzeBtn.addEventListener('click', function() {
+                const soilType = document.getElementById('soil-type').value;
+                const crop = document.getElementById('crop').value;
+                
+                if (!soilType || !crop) {
+                    alert('Please select both soil type and crop');
+                    return;
+                }
+                
+                // Show results
+                recommendationResults.style.display = 'block';
+                document.getElementById('selected-crop').textContent = document.getElementById('crop').options[document.getElementById('crop').selectedIndex].text;
+                
+                // Set sample recommendations based on selection
+                if (crop === 'wheat') {
+                    document.getElementById('best-soil').textContent = 'Well-drained loamy soil';
+                    document.getElementById('fertilizer').textContent = '100 kg N, 50 kg P₂O₅, 40 kg K₂O per hectare';
+                    document.getElementById('water-needs').textContent = 'Moderate (500-600 mm per cycle)';
+                    document.getElementById('planting-season').textContent = 'November-December';
+                    document.getElementById('yield-potential').textContent = '4-5 tons per hectare';
+                } else if (crop === 'rice') {
+                    document.getElementById('best-soil').textContent = 'Clayey soil with good water retention';
+                    document.getElementById('fertilizer').textContent = '120 kg N, 60 kg P₂O₅, 40 kg K₂O per hectare';
+                    document.getElementById('water-needs').textContent = 'High (1000-1200 mm per cycle)';
+                    document.getElementById('planting-season').textContent = 'June-July';
+                    document.getElementById('yield-potential').textContent = '5-6 tons per hectare';
+                } else {
+                    document.getElementById('best-soil').textContent = 'Well-drained fertile soil';
+                    document.getElementById('fertilizer').textContent = '80-100 kg N, 40-50 kg P₂O₅, 30-40 kg K₂O per hectare';
+                    document.getElementById('water-needs').textContent = 'Moderate (600-800 mm per cycle)';
+                    document.getElementById('planting-season').textContent = 'Varies by crop';
+                    document.getElementById('yield-potential').textContent = '3-4 tons per hectare';
+                }
+            });
+        });
+    </script>
+</body>
+</html>

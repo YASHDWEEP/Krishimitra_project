@@ -1,0 +1,638 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Krishi Saathi - Smart Crop Advisory for Farmers</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Poppins', sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background-color: #f5f7f9;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        /* Header Styles */
+        header {
+            background: linear-gradient(to right, #2e7d32, #4caf50);
+            color: white;
+            padding: 15px 0;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
+        
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .logo i {
+            font-size: 28px;
+        }
+        
+        .logo h1 {
+            font-size: 24px;
+            font-weight: 600;
+        }
+        
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 25px;
+        }
+        
+        nav a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            transition: all 0.3s ease;
+        }
+        
+        nav a:hover {
+            color: #e8f5e9;
+        }
+        
+        .language-selector {
+            background: rgba(255, 255, 255, 0.2);
+            padding: 8px 15px;
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            cursor: pointer;
+        }
+        
+        /* Hero Section */
+        .hero {
+            background: url('https://images.unsplash.com/photo-1530836369250-ef72a3f5cda8?ixlib=rb-4.0.3&auto=format&fit=crop&w=1350&q=80') no-repeat center center/cover;
+            padding: 80px 0;
+            color: white;
+            text-align: center;
+            position: relative;
+        }
+        
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.5);
+        }
+        
+        .hero-content {
+            position: relative;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        .hero h2 {
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+            font-weight: 700;
+        }
+        
+        .hero p {
+            font-size: 1.2rem;
+            margin-bottom: 30px;
+        }
+        
+        .cta-button {
+            display: inline-block;
+            background: #ff9800;
+            color: white;
+            padding: 12px 30px;
+            border-radius: 30px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 1.1rem;
+            transition: all 0.3s ease;
+        }
+        
+        .cta-button:hover {
+            background: #f57c00;
+            transform: translateY(-3px);
+        }
+        
+        /* Features Section */
+        .features {
+            padding: 80px 0;
+            background: white;
+        }
+        
+        .section-title {
+            text-align: center;
+            margin-bottom: 50px;
+            color: #2e7d32;
+            font-size: 2rem;
+            font-weight: 700;
+        }
+        
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+        
+        .feature-card {
+            background: #f8f9fa;
+            border-radius: 10px;
+            padding: 25px;
+            text-align: center;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            transition: all 0.3s ease;
+        }
+        
+        .feature-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+        }
+        
+        .feature-icon {
+            background: #e8f5e9;
+            width: 70px;
+            height: 70px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 20px;
+            color: #2e7d32;
+            font-size: 24px;
+        }
+        
+        .feature-card h3 {
+            margin-bottom: 15px;
+            color: #333;
+        }
+        
+        /* Advisory Section */
+        .advisory {
+            padding: 80px 0;
+            background: #e8f5e9;
+        }
+        
+        .advisory-container {
+            display: flex;
+            gap: 40px;
+            align-items: center;
+        }
+        
+        .advisory-image {
+            flex: 1;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+        }
+        
+        .advisory-image img {
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+        
+        .advisory-content {
+            flex: 1;
+        }
+        
+        .advisory-content h2 {
+            color: #2e7d32;
+            margin-bottom: 20px;
+            font-size: 2rem;
+        }
+        
+        .input-group {
+            margin-bottom: 20px;
+        }
+        
+        .input-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 500;
+        }
+        
+        .input-group select, .input-group input {
+            width: 100%;
+            padding: 12px 15px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            font-family: 'Poppins', sans-serif;
+        }
+        
+        .analyze-btn {
+            background: #2e7d32;
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            border-radius: 5px;
+            font-family: 'Poppins', sans-serif;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .analyze-btn:hover {
+            background: #1b5e20;
+        }
+        
+        /* Chatbot Section */
+        .chatbot {
+            padding: 80px 0;
+            background: white;
+        }
+        
+        .chatbot-container {
+            display: flex;
+            gap: 40px;
+        }
+        
+        .chatbot-interface {
+            flex: 1;
+            background: #f8f9fa;
+            border-radius: 10px;
+            padding: 20px;
+            height: 400px;
+            display: flex;
+            flex-direction: column;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+        }
+        
+        .chat-messages {
+            flex: 1;
+            overflow-y: auto;
+            padding: 15px;
+            background: white;
+            border-radius: 8px;
+            margin-bottom: 15px;
+        }
+        
+        .message {
+            margin-bottom: 15px;
+            padding: 10px 15px;
+            border-radius: 8px;
+            max-width: 80%;
+        }
+        
+        .bot-message {
+            background: #e8f5e9;
+            align-self: flex-start;
+        }
+        
+        .user-message {
+            background: #bbdefb;
+            align-self: flex-end;
+            margin-left: auto;
+        }
+        
+        .chat-input {
+            display: flex;
+            gap: 10px;
+        }
+        
+        .chat-input input {
+            flex: 1;
+            padding: 12px 15px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            font-family: 'Poppins', sans-serif;
+        }
+        
+        .voice-btn {
+            background: #ff9800;
+            color: white;
+            border: none;
+            width: 45px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+        }
+        
+        /* Footer */
+        footer {
+            background: #333;
+            color: white;
+            padding: 50px 0 20px;
+        }
+        
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+            margin-bottom: 30px;
+        }
+        
+        .footer-section h3 {
+            margin-bottom: 20px;
+            font-size: 1.2rem;
+        }
+        
+        .footer-section p {
+            margin-bottom: 10px;
+        }
+        
+        .footer-bottom {
+            text-align: center;
+            padding-top: 20px;
+            border-top: 1px solid #555;
+        }
+        
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .header-content {
+                flex-direction: column;
+                gap: 15px;
+            }
+            
+            nav ul {
+                gap: 15px;
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+            
+            .hero h2 {
+                font-size: 2rem;
+            }
+            
+            .advisory-container, .chatbot-container {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container header-content">
+            <div class="logo">
+                <i class="fas fa-seedling"></i>
+                <h1>Krishi Saathi</h1>
+            </div>
+            <nav>
+                <ul>
+                    <li><a href="#">Home</a></li>
+                    <li><a href="#">Advisory</a></li>
+                    <li><a href="#">Pest Detection</a></li>
+                    <li><a href="#">Market Prices</a></li>
+                    <li><a href="#">Weather</a></li>
+                </ul>
+            </nav>
+            <div class="language-selector">
+                <i class="fas fa-globe"></i>
+                <span>English</span>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container hero-content">
+            <h2>Smart Crop Advisory for Small and Marginal Farmers</h2>
+            <p>Get personalized, AI-powered advice for crop selection, pest control, and fertilizer use in your local language</p>
+            <a href="#" class="cta-button">Get Started</a>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="features">
+        <div class="container">
+            <h2 class="section-title">Our Features</h2>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-seedling"></i>
+                    </div>
+                    <h3>Crop Advisory</h3>
+                    <p>Get personalized recommendations for crop selection based on soil type, weather, and market trends</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-bug"></i>
+                    </div>
+                    <h3>Pest Detection</h3>
+                    <p>Upload images of affected crops to identify pests and diseases and get treatment solutions</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-cloud-sun"></i>
+                    </div>
+                    <h3>Weather Alerts</h3>
+                    <p>Receive real-time weather updates and predictive insights for your location</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-rupee-sign"></i>
+                    </div>
+                    <h3>Market Prices</h3>
+                    <p>Track current market prices for your produce and get the best deals</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-language"></i>
+                    </div>
+                    <h3>Multilingual Support</h3>
+                    <p>Access information in your local language with voice support for low literacy users</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-mobile-alt"></i>
+                    </div>
+                    <h3>Easy to Use</h3>
+                    <p>Simple interface designed specifically for farmers with low digital literacy</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Advisory Section -->
+    <section class="advisory">
+        <div class="container">
+            <h2 class="section-title">Crop Advisory System</h2>
+            <div class="advisory-container">
+                <div class="advisory-image">
+                    <img src="farem.jpg" alt="Farmers discussing crop advisory">
+                </div>
+                <div class="advisory-content">
+                    <h2>Get Personalized Crop Advice</h2>
+                    <div class="input-group">
+                        <label for="soil-type">Soil Type</label>
+                        <select id="soil-type">
+                            <option value="">Select Soil Type</option>
+                            <option value="alluvial">Alluvial Soil</option>
+                            <option value="black">Black Soil</option>
+                            <option value="red">Red Soil</option>
+                            <option value="laterite">Laterite Soil</option>
+                            <option value="mountain">Mountain Soil</option>
+                        </select>
+                    </div>
+                    <div class="input-group">
+                        <label for="crop">Select Crop</label>
+                        <select id="crop">
+                            <option value="">Select Crop</option>
+                            <option value="wheat">Wheat</option>
+                            <option value="rice">Rice</option>
+                            <option value="sugarcane">Sugarcane</option>
+                            <option value="cotton">Cotton</option>
+                            <option value="corn">Corn</option>
+                        </select>
+                    </div>
+                    <div class="input-group">
+                        <label for="location">Location</label>
+                        <input type="text" id="location" placeholder="Enter your location">
+                    </div>
+                    <button class="analyze-btn">Analyze & Get Recommendations</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Chatbot Section -->
+    <section class="chatbot">
+        <div class="container">
+            <h2 class="section-title">Chat with Krishi Saathi</h2>
+            <div class="chatbot-container">
+                <div class="chatbot-interface">
+                    <div class="chat-messages">
+                        <div class="message bot-message">
+                            Hello! I'm Krishi Saathi. How can I help you with your farming questions today?
+                        </div>
+                        <div class="message user-message">
+                            How do I grow tomatoes in black soil?
+                        </div>
+                        <div class="message bot-message">
+                            For growing tomatoes in black soil, ensure proper drainage and add organic matter. The soil pH should be between 6.0-6.8. Use 15-20 kg of well-decomposed FYM per hectare during preparation.
+                        </div>
+                    </div>
+                    <div class="chat-input">
+                        <input type="text" placeholder="Type your question here...">
+                        <button class="voice-btn"><i class="fas fa-microphone"></i></button>
+                    </div>
+                </div>
+                <div class="advisory-content">
+                    <h2>Voice Assistance in Hindi</h2>
+                    <p>Click the microphone button to ask questions in Hindi and get voice responses on how to grow specific crops.</p>
+                    <div class="input-group">
+                        <label for="crop-select">Select Crop for Detailed Guide</label>
+                        <select id="crop-select">
+                            <option value="">Select Crop</option>
+                            <option value="tomato">Tomato</option>
+                            <option value="wheat">Wheat</option>
+                            <option value="rice">Rice</option>
+                            <option value="potato">Potato</option>
+                        </select>
+                    </div>
+                    <button class="analyze-btn">Play Voice Guide</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>Krishi Saathi</h3>
+                    <p>Empowering small and marginal farmers with AI-based advisory services for better crop yield and sustainable farming practices.</p>
+                </div>
+                <div class="footer-section">
+                    <h3>Quick Links</h3>
+                    <p><a href="#" style="color: #fff;">Home</a></p>
+                    <p><a href="#" style="color: #fff;">Crop Advisory</a></p>
+                    <p><a href="#" style="color: #fff;">Pest Detection</a></p>
+                    <p><a href="#" style="color: #fff;">Market Prices</a></p>
+                </div>
+                <div class="footer-section">
+                    <h3>Contact Us</h3>
+                    <p><i class="fas fa-phone"></i> +91 1800-123-4567</p>
+                    <p><i class="fas fa-envelope"></i> support@krishisaathi.com</p>
+                    <p><i class="fas fa-map-marker-alt"></i> New Delhi, India</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2023 Krishi Saathi. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Simple chatbot functionality
+        document.addEventListener('DOMContentLoaded', function() {
+            const chatInput = document.querySelector('.chat-input input');
+            const chatMessages = document.querySelector('.chat-messages');
+            const voiceBtn = document.querySelector('.voice-btn');
+            
+            chatInput.addEventListener('keypress', function(e) {
+                if (e.key === 'Enter' && this.value.trim() !== '') {
+                    addMessage(this.value, 'user');
+                    
+                    // Simulate bot response after a short delay
+                    setTimeout(() => {
+                        addMessage(getBotResponse(this.value), 'bot');
+                    }, 1000);
+                    
+                    this.value = '';
+                }
+            });
+            
+            voiceBtn.addEventListener('click', function() {
+                alert('Voice input activated. Speak now...');
+                // In a real app, this would activate speech recognition
+                
+                // Simulate voice response after a short delay
+                setTimeout(() => {
+                    addMessage('मैं हिंदी में सहायता प्रदान कर सकता हूं। आप किस फसल के बारे में जानना चाहते हैं?', 'bot');
+                }, 2000);
+            });
+            
+            function addMessage(text, sender) {
+                const messageDiv = document.createElement('div');
+                messageDiv.classList.add('message');
+                messageDiv.classList.add(sender === 'bot' ? 'bot-message' : 'user-message');
+                messageDiv.textContent = text;
+                
+                chatMessages.appendChild(messageDiv);
+                chatMessages.scrollTop = chatMessages.scrollHeight;
+            }
+            
+            function getBotResponse(input) {
+                input = input.toLowerCase();
+                
+                if (input.includes('tomato') || input.includes('टमाटर')) {
+                    return "For tomatoes, ensure well-drained soil with pH 6.0-6.8. Space plants 60-90 cm apart. Water regularly but avoid waterlogging. Use balanced fertilizer (N:P:K = 10:10:10).";
+                } else if (input.includes('wheat') || input.includes('गेहूं')) {
+                    return "For wheat cultivation, well-drained loamy soil is ideal. Sow in November-December. Use 100 kg nitrogen, 50 kg phosphorus, and 40 kg potassium per hectare.";
+                } else if (input.includes('rice') || input.includes('चावल')) {
+                    return "Rice requires clayey or loamy soil that retains water. Flood the field 2-3 days before transplanting. Use 120:60:40 kg/ha of N:P:K.";
+                } else if (input.includes('urea') || input.includes('यूरिया')) {
+                    return "Urea should be applied at 100-150 kg per hectare for most crops. Apply in split doses and incorporate into soil to prevent nitrogen loss.";
+                } else {
+                    return "I can help with information about crop cultivation, soil management, pest control, and fertilizer usage. What would you like to know?";
+                }
+            }
+        });
+    </script>
+</body>
+</html>

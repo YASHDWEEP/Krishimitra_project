@@ -1,0 +1,690 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Krishi Saathi - Market Prices</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Poppins', sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background-color: #f5f7f9;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        /* Header Styles */
+        header {
+            background: linear-gradient(to right, #2e7d32, #4caf50);
+            color: white;
+            padding: 15px 0;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
+        
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .logo i {
+            font-size: 28px;
+        }
+        
+        .logo h1 {
+            font-size: 24px;
+            font-weight: 600;
+        }
+        
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 25px;
+        }
+        
+        nav a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            transition: all 0.3s ease;
+        }
+        
+        nav a:hover {
+            color: #e8f5e9;
+        }
+        
+        .language-selector {
+            background: rgba(255, 255, 255, 0.2);
+            padding: 8px 15px;
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            cursor: pointer;
+        }
+        
+        /* Market Prices Section */
+        .market-prices {
+            padding: 80px 0;
+            background: white;
+        }
+        
+        .section-title {
+            text-align: center;
+            margin-bottom: 50px;
+            color: #2e7d32;
+            font-size: 2rem;
+            font-weight: 700;
+        }
+        
+        .market-controls {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 30px;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+        
+        .search-box {
+            position: relative;
+            flex: 1;
+            min-width: 250px;
+        }
+        
+        .search-box input {
+            width: 100%;
+            padding: 12px 15px 12px 45px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            font-family: 'Poppins', sans-serif;
+        }
+        
+        .search-box i {
+            position: absolute;
+            left: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #777;
+        }
+        
+        .filter-group {
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+        
+        .filter-group select {
+            padding: 12px 15px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            font-family: 'Poppins', sans-serif;
+            min-width: 150px;
+        }
+        
+        .price-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 25px;
+            margin-bottom: 40px;
+        }
+        
+        .price-card {
+            background: #f8f9fa;
+            border-radius: 10px;
+            padding: 20px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .price-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+        }
+        
+        .price-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 5px;
+            height: 100%;
+            background: #4caf50;
+        }
+        
+        .crop-icon {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            background: #e8f5e9;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 15px;
+            color: #2e7d32;
+            font-size: 24px;
+        }
+        
+        .crop-name {
+            font-size: 1.2rem;
+            font-weight: 600;
+            margin-bottom: 10px;
+            color: #333;
+        }
+        
+        .price-details {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 15px;
+        }
+        
+        .price-value {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: #2e7d32;
+        }
+        
+        .price-change {
+            display: flex;
+            align-items: center;
+            font-weight: 500;
+        }
+        
+        .price-change.up {
+            color: #4caf50;
+        }
+        
+        .price-change.down {
+            color: #f44336;
+        }
+        
+        .market-info {
+            display: flex;
+            justify-content: space-between;
+            color: #666;
+            font-size: 0.9rem;
+            margin-bottom: 15px;
+        }
+        
+        .view-more {
+            display: block;
+            text-align: center;
+            background: #2e7d32;
+            color: white;
+            padding: 10px;
+            border-radius: 5px;
+            text-decoration: none;
+            font-weight: 500;
+            transition: all 0.3s ease;
+        }
+        
+        .view-more:hover {
+            background: #1b5e20;
+        }
+        
+        .price-trends {
+            background: #f8f9fa;
+            border-radius: 10px;
+            padding: 25px;
+            margin-top: 40px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+        }
+        
+        .trend-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+        
+        .trend-title {
+            font-size: 1.5rem;
+            font-weight: 600;
+            color: #2e7d32;
+        }
+        
+        .trend-chart {
+            height: 250px;
+            background: white;
+            border-radius: 8px;
+            padding: 15px;
+            display: flex;
+            align-items: flex-end;
+            gap: 10px;
+        }
+        
+        .chart-bar {
+            flex: 1;
+            background: #4caf50;
+            border-radius: 5px 5px 0 0;
+            position: relative;
+            transition: height 0.5s ease;
+        }
+        
+        .chart-bar:hover {
+            background: #2e7d32;
+        }
+        
+        .chart-label {
+            position: absolute;
+            bottom: -25px;
+            left: 0;
+            right: 0;
+            text-align: center;
+            font-size: 0.8rem;
+            color: #666;
+        }
+        
+        /* Animation for price changes */
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+            100% { transform: scale(1); }
+        }
+        
+        .price-update {
+            animation: pulse 0.5s ease;
+        }
+        
+        /* Loading animation */
+        .loading {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 200px;
+        }
+        
+        .spinner {
+            width: 50px;
+            height: 50px;
+            border: 5px solid #f3f3f3;
+            border-top: 5px solid #2e7d32;
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+        }
+        
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+        
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .header-content {
+                flex-direction: column;
+                gap: 15px;
+            }
+            
+            nav ul {
+                gap: 15px;
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+            
+            .market-controls {
+                flex-direction: column;
+            }
+            
+            .search-box, .filter-group {
+                width: 100%;
+            }
+            
+            .filter-group select {
+                flex: 1;
+            }
+            
+            .price-cards {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container header-content">
+            <div class="logo">
+                <i class="fas fa-seedling"></i>
+                <h1>Krishi Saathi</h1>
+            </div>
+            <nav>
+                <ul>
+                    <li><a href="#">Home</a></li>
+                    <li><a href="#">Advisory</a></li>
+                    <li><a href="#">Pest Detection</a></li>
+                    <li><a href="market-prices.html" style="color: #e8f5e9; font-weight: 600;">Market Prices</a></li>
+                    <li><a href="whether.html">Weather</a></li>
+                </ul>
+            </nav>
+            <div class="language-selector">
+                <i class="fas fa-globe"></i>
+                <span>English</span>
+            </div>
+        </div>
+    </header>
+
+    <!-- Market Prices Section -->
+    <section class="market-prices">
+        <div class="container">
+            <h2 class="section-title">Agricultural Market Prices</h2>
+            
+            <div class="market-controls">
+                <div class="search-box">
+                    <i class="fas fa-search"></i>
+                    <input type="text" id="search-input" placeholder="Search for crops...">
+                </div>
+                <div class="filter-group">
+                    <select id="state-filter">
+                        <option value="">All States</option>
+                        <option value="up">Uttar Pradesh</option>
+                        <option value="mh">Maharashtra</option>
+                        <option value="pb">Punjab</option>
+                        <option value="ap">Andhra Pradesh</option>
+                        <option value="tn">Tamil Nadu</option>
+                    </select>
+                    <select id="sort-filter">
+                        <option value="name">Sort by Name</option>
+                        <option value="price-high">Price: High to Low</option>
+                        <option value="price-low">Price: Low to High</option>
+                        <option value="change">Price Change</option>
+                    </select>
+                </div>
+            </div>
+            
+            <div class="price-cards" id="price-cards">
+                <!-- Price cards will be dynamically generated here -->
+                <div class="loading">
+                    <div class="spinner"></div>
+                </div>
+            </div>
+            
+            <div class="price-trends">
+                <div class="trend-header">
+                    <h3 class="trend-title">Price Trends - Wheat (Last 7 Days)</h3>
+                    <select id="trend-select">
+                        <option value="wheat">Wheat</option>
+                        <option value="rice">Rice</option>
+                        <option value="tomato">Tomato</option>
+                        <option value="potato">Potato</option>
+                    </select>
+                </div>
+                <div class="trend-chart" id="trend-chart">
+                    <!-- Chart will be dynamically generated here -->
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <script>
+        // Sample market data
+        const marketData = [
+            {
+                id: 1,
+                name: "Wheat",
+                price: 2250,
+                unit: "Quintal",
+                change: 2.5,
+                market: "Delhi Mandi",
+                state: "Delhi",
+                updated: "2 hours ago",
+                icon: "fas-wheat-alt"
+            },
+            {
+                id: 2,
+                name: "Rice",
+                price: 3200,
+                unit: "Quintal",
+                change: -1.2,
+                market: "Kolkata Market",
+                state: "West Bengal",
+                updated: "5 hours ago",
+                icon: "fas-bread-slice"
+            },
+            {
+                id: 3,
+                name: "Tomato",
+                price: 1800,
+                unit: "Quintal",
+                change: 5.7,
+                market: "Bangalore Market",
+                state: "Karnataka",
+                updated: "1 hour ago",
+                icon: "fas-carrot"
+            },
+            {
+                id: 4,
+                name: "Potato",
+                price: 1200,
+                unit: "Quintal",
+                change: 0.8,
+                market: "Punjab Mandi",
+                state: "Punjab",
+                updated: "3 hours ago",
+                icon: "fas-potato"
+            },
+            {
+                id: 5,
+                name: "Cotton",
+                price: 6500,
+                unit: "Quintal",
+                change: -2.3,
+                market: "Gujarat Market",
+                state: "Gujarat",
+                updated: "6 hours ago",
+                icon: "fas-tshirt"
+            },
+            {
+                id: 6,
+                name: "Sugarcane",
+                price: 350,
+                unit: "Quintal",
+                change: 1.5,
+                market: "UP Mandi",
+                state: "Uttar Pradesh",
+                updated: "4 hours ago",
+                icon: "fas-candy-cane"
+            },
+            {
+                id: 7,
+                name: "Corn",
+                price: 1650,
+                unit: "Quintal",
+                change: 3.1,
+                market: "MP Market",
+                state: "Madhya Pradesh",
+                updated: "2 hours ago",
+                icon: "fas-corn"
+            },
+            {
+                id: 8,
+                name: "Soybean",
+                price: 4200,
+                unit: "Quintal",
+                change: -0.9,
+                market: "Maharashtra Market",
+                state: "Maharashtra",
+                updated: "7 hours ago",
+                icon: "fas-seedling"
+            }
+        ];
+
+        // Price trends data
+        const trendData = {
+            wheat: [2100, 2150, 2200, 2180, 2220, 2240, 2250],
+            rice: [3100, 3150, 3180, 3220, 3250, 3230, 3200],
+            tomato: [1500, 1600, 1650, 1700, 1750, 1780, 1800],
+            potato: [1150, 1170, 1190, 1200, 1210, 1205, 1200]
+        };
+
+        // Function to render price cards
+        function renderPriceCards(data) {
+            const priceCardsContainer = document.getElementById('price-cards');
+            priceCardsContainer.innerHTML = '';
+            
+            if (data.length === 0) {
+                priceCardsContainer.innerHTML = `
+                    <div style="grid-column: 1 / -1; text-align: center; padding: 40px;">
+                        <i class="fas fa-search" style="font-size: 50px; color: #ccc; margin-bottom: 15px;"></i>
+                        <h3 style="color: #666;">No crops found matching your criteria</h3>
+                    </div>
+                `;
+                return;
+            }
+            
+            data.forEach(item => {
+                const changeClass = item.change >= 0 ? 'up' : 'down';
+                const changeIcon = item.change >= 0 ? 'fa-arrow-up' : 'fa-arrow-down';
+                
+                const card = document.createElement('div');
+                card.className = 'price-card';
+                card.innerHTML = `
+                    <div class="crop-icon">
+                        <i class="fas ${item.icon}"></i>
+                    </div>
+                    <h3 class="crop-name">${item.name}</h3>
+                    <div class="price-details">
+                        <div class="price-value">₹${item.price.toLocaleString()}/${item.unit}</div>
+                        <div class="price-change ${changeClass}">
+                            <i class="fas ${changeIcon}"></i> ${Math.abs(item.change)}%
+                        </div>
+                    </div>
+                    <div class="market-info">
+                        <span>${item.market}</span>
+                        <span>${item.state}</span>
+                    </div>
+                    <div class="market-info">
+                        <span>Updated: ${item.updated}</span>
+                    </div>
+                    <a href="#" class="view-more">View Details</a>
+                `;
+                
+                priceCardsContainer.appendChild(card);
+            });
+        }
+
+        // Function to render trend chart
+        function renderTrendChart(crop) {
+            const trendChart = document.getElementById('trend-chart');
+            trendChart.innerHTML = '';
+            
+            const data = trendData[crop];
+            const maxPrice = Math.max(...data) * 1.1; // Add 10% padding
+            
+            data.forEach((price, index) => {
+                const days = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
+                const height = (price / maxPrice) * 100;
+                
+                const bar = document.createElement('div');
+                bar.className = 'chart-bar';
+                bar.style.height = `${height}%`;
+                bar.innerHTML = `<div class="chart-label">${days[index]}</div>`;
+                
+                // Add tooltip
+                bar.setAttribute('title', `₹${price.toLocaleString()}`);
+                
+                trendChart.appendChild(bar);
+            });
+        }
+
+        // Function to filter and sort data
+        function filterAndSortData() {
+            const searchTerm = document.getElementById('search-input').value.toLowerCase();
+            const stateFilter = document.getElementById('state-filter').value;
+            const sortFilter = document.getElementById('sort-filter').value;
+            
+            let filteredData = marketData.filter(item => {
+                const matchesSearch = item.name.toLowerCase().includes(searchTerm);
+                const matchesState = !stateFilter || item.state.toLowerCase().includes(stateFilter);
+                return matchesSearch && matchesState;
+            });
+            
+            // Sort data
+            switch(sortFilter) {
+                case 'name':
+                    filteredData.sort((a, b) => a.name.localeCompare(b.name));
+                    break;
+                case 'price-high':
+                    filteredData.sort((a, b) => b.price - a.price);
+                    break;
+                case 'price-low':
+                    filteredData.sort((a, b) => a.price - b.price);
+                    break;
+                case 'change':
+                    filteredData.sort((a, b) => b.change - a.change);
+                    break;
+            }
+            
+            return filteredData;
+        }
+
+        // Function to update prices with animation
+        function updatePrices() {
+            const filteredData = filterAndSortData();
+            renderPriceCards(filteredData);
+            
+            // Add animation to price cards
+            const cards = document.querySelectorAll('.price-card');
+            cards.forEach((card, index) => {
+                card.style.animationDelay = `${index * 0.1}s`;
+                card.classList.add('price-update');
+                
+                // Remove animation class after animation completes
+                setTimeout(() => {
+                    card.classList.remove('price-update');
+                }, 500);
+            });
+        }
+
+        // Initialize the page
+        document.addEventListener('DOMContentLoaded', function() {
+            // Render initial data
+            renderPriceCards(marketData);
+            renderTrendChart('wheat');
+            
+            // Set up event listeners
+            document.getElementById('search-input').addEventListener('input', updatePrices);
+            document.getElementById('state-filter').addEventListener('change', updatePrices);
+            document.getElementById('sort-filter').addEventListener('change', updatePrices);
+            document.getElementById('trend-select').addEventListener('change', function() {
+                renderTrendChart(this.value);
+            });
+            
+            // Simulate real-time price updates
+            setInterval(() => {
+                // Randomly update some prices
+                marketData.forEach(item => {
+                    if (Math.random() > 0.7) {
+                        const change = (Math.random() * 2 - 1) * 2; // Random change between -2% and 2%
+                        const oldPrice = item.price;
+                        item.price = Math.round(item.price * (1 + change/100));
+                        item.change = change;
+                        item.updated = "Just now";
+                    }
+                });
+                
+                updatePrices();
+            }, 15000); // Update every 15 seconds
+        });
+    </script>
+</body>
+</html>

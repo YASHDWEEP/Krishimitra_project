@@ -1,0 +1,683 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Krishi Saathi - AI Chat Assistant</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Poppins', sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background-color: #f5f7f9;
+            background-image: url('https://images.unsplash.com/photo-1586771107445-d3ca888129ce?ixlib=rb-4.0.3&auto=format&fit=crop&w=1350&q=80');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        /* Header Styles */
+        header {
+            background: linear-gradient(to right, #2e7d32, #4caf50);
+            color: white;
+            padding: 15px 0;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
+        
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .logo i {
+            font-size: 28px;
+        }
+        
+        .logo h1 {
+            font-size: 24px;
+            font-weight: 600;
+        }
+        
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 25px;
+        }
+        
+        nav a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            transition: all 0.3s ease;
+        }
+        
+        nav a:hover {
+            color: #e8f5e9;
+        }
+        
+        .language-selector {
+            background: rgba(255, 255, 255, 0.2);
+            padding: 8px 15px;
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            cursor: pointer;
+        }
+        
+        /* Main Chat Container */
+        .chat-container {
+            display: flex;
+            max-width: 1000px;
+            margin: 40px auto;
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.15);
+        }
+        
+        /* Sidebar */
+        .sidebar {
+            width: 250px;
+            background: #2e7d32;
+            color: white;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .sidebar h2 {
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .recent-chats {
+            flex: 1;
+        }
+        
+        .recent-chat-item {
+            padding: 10px;
+            margin-bottom: 10px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .recent-chat-item:hover {
+            background: rgba(255, 255, 255, 0.2);
+        }
+        
+        .voice-settings {
+            margin-top: 20px;
+            padding-top: 20px;
+            border-top: 1px solid rgba(255, 255, 255, 0.2);
+        }
+        
+        .voice-option {
+            margin-bottom: 15px;
+        }
+        
+        .voice-option label {
+            display: block;
+            margin-bottom: 5px;
+        }
+        
+        .voice-option select {
+            width: 100%;
+            padding: 8px;
+            border-radius: 5px;
+            border: none;
+            background: white;
+        }
+        
+        /* Chat Interface */
+        .chat-interface {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            height: 600px;
+        }
+        
+        .chat-header {
+            padding: 15px 20px;
+            background: #f8f9fa;
+            border-bottom: 1px solid #eee;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .chat-header img {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+        }
+        
+        .chat-messages {
+            flex: 1;
+            padding: 20px;
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+        
+        .message {
+            max-width: 80%;
+            padding: 12px 16px;
+            border-radius: 18px;
+            animation: fadeIn 0.3s ease;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .bot-message {
+            background: #e8f5e9;
+            align-self: flex-start;
+            border-bottom-left-radius: 5px;
+        }
+        
+        .user-message {
+            background: #bbdefb;
+            align-self: flex-end;
+            border-bottom-right-radius: 5px;
+        }
+        
+        .message-time {
+            font-size: 0.7rem;
+            text-align: right;
+            margin-top: 5px;
+            color: #666;
+        }
+        
+        .chat-input-container {
+            padding: 15px;
+            background: #f8f9fa;
+            border-top: 1px solid #eee;
+            display: flex;
+            gap: 10px;
+        }
+        
+        .chat-input {
+            flex: 1;
+            padding: 12px 15px;
+            border: 1px solid #ddd;
+            border-radius: 25px;
+            font-family: 'Poppins', sans-serif;
+            font-size: 1rem;
+        }
+        
+        .voice-btn {
+            background: #2e7d32;
+            color: white;
+            border: none;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .voice-btn.listening {
+            background: #f44336;
+            animation: pulse 1.5s infinite;
+        }
+        
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+            100% { transform: scale(1); }
+        }
+        
+        .send-btn {
+            background: #2e7d32;
+            color: white;
+            border: none;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .send-btn:hover {
+            background: #1b5e20;
+        }
+        
+        /* Voice Status */
+        .voice-status {
+            text-align: center;
+            padding: 10px;
+            background: #ffecb3;
+            color: #7d6608;
+            font-weight: 500;
+            display: none;
+        }
+        
+        /* Quick Questions */
+        .quick-questions {
+            padding: 15px;
+            background: #f8f9fa;
+            border-top: 1px solid #eee;
+        }
+        
+        .quick-questions h3 {
+            margin-bottom: 10px;
+            font-size: 0.9rem;
+            color: #666;
+        }
+        
+        .question-chips {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        
+        .question-chip {
+            background: #e3f2fd;
+            padding: 8px 15px;
+            border-radius: 18px;
+            font-size: 0.9rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .question-chip:hover {
+            background: #bbdefb;
+        }
+        
+        /* Footer */
+        footer {
+            background: #333;
+            color: white;
+            padding: 30px 0 15px;
+            margin-top: 40px;
+        }
+        
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+            margin-bottom: 30px;
+        }
+        
+        .footer-section h3 {
+            margin-bottom: 20px;
+            font-size: 1.2rem;
+        }
+        
+        .footer-section p {
+            margin-bottom: 10px;
+        }
+        
+        .footer-bottom {
+            text-align: center;
+            padding-top: 20px;
+            border-top: 1px solid #555;
+        }
+        
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .chat-container {
+                flex-direction: column;
+                margin: 20px;
+            }
+            
+            .sidebar {
+                width: 100%;
+                order: 2;
+            }
+            
+            .chat-interface {
+                order: 1;
+            }
+            
+            .header-content {
+                flex-direction: column;
+                gap: 15px;
+            }
+            
+            nav ul {
+                gap: 15px;
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container header-content">
+            <div class="logo">
+                <i class="fas fa-seedling"></i>
+                <h1>Krishi Saathi</h1>
+            </div>
+            <nav>
+                <ul> 
+                    <li><a href="jay.html">Home</a></li>
+                    <li><a href="jay.html">Advisory</a></li>
+                    <li><a href="pesetde.html">Pest Detection</a></li>
+                    <li><a href="market.html">Market Prices</a></li>
+                    <li><a href="wether.html">Weather</a></li>
+                </ul>
+            </nav>
+            <div class="language-selector">
+                <i class="fas fa-globe"></i>
+                <span>English</span>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <div class="container">
+        <div class="chat-container">
+            <!-- Sidebar -->
+            <div class="sidebar">
+                <h2><i class="fas fa-robot"></i> Krishi AI Assistant</h2>
+                
+                <div class="recent-chats">
+                    <h3>Recent Chats</h3>
+                    <div class="recent-chat-item">
+                        <p>Tomato farming issues</p>
+                        <small>2 hours ago</small>
+                    </div>
+                    <div class="recent-chat-item">
+                        <p>Wheat fertilizer advice</p>
+                        <small>Yesterday</small>
+                    </div>
+                    <div class="recent-chat-item">
+                        <p>Rice pest problem</p>
+                        <small>3 days ago</small>
+                    </div>
+                </div>
+                
+                <div class="voice-settings">
+                    <h3>Voice Settings</h3>
+                    <div class="voice-option">
+                        <label for="voice-select">Voice Preference</label>
+                        <select id="voice-select">
+                            <option value="male">Male Voice</option>
+                            <option value="female">Female Voice</option>
+                        </select>
+                    </div>
+                    <div class="voice-option">
+                        <label for="speed-select">Speech Speed</label>
+                        <select id="speed-select">
+                            <option value="0.8">Slow</option>
+                            <option value="1" selected>Normal</option>
+                            <option value="1.2">Fast</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Chat Interface -->
+            <div class="chat-interface">
+                <div class="chat-header">
+                    <img src="https://images.unsplash.com/photo-1589656966895-2f33e7653819?ixlib=rb-4.0.3&auto=format&fit=crop&w=100&q=80" alt="AI Assistant">
+                    <div>
+                        <h3>Krishi AI Assistant</h3>
+                        <small>Online</small>
+                    </div>
+                </div>
+                
+                <div class="voice-status" id="voice-status">
+                    <i class="fas fa-microphone"></i> Listening... Speak now
+                </div>
+                
+                <div class="chat-messages" id="chat-messages">
+                    <div class="message bot-message">
+                        <p>नमस्ते! मैं कृषि साथी AI सहायक हूं। आपको किस फसल के बारे में जानकारी चाहिए?</p>
+                        <div class="message-time">2:45 PM</div>
+                    </div>
+                    <div class="message user-message">
+                        <p>टमाटर की खेती के बारे में बताएं</p>
+                        <div class="message-time">2:46 PM</div>
+                    </div>
+                    <div class="message bot-message">
+                        <p>टमाटर की खेती के लिए भुरभुरी दोमट मिट्टी सबसे अच्छी होती है। बीज बोने से पहले खेत की 2-3 बार जुताई करें और 200-250 क्विंटल सड़ी हुई गोबर की खाद प्रति हेक्टेयर डालें। पौधों की रोपाई 60x45 सेमी की दूरी पर करें।</p>
+                        <div class="message-time">2:46 PM</div>
+                    </div>
+                </div>
+                
+                <div class="quick-questions">
+                    <h3>Quick Questions</h3>
+                    <div class="question-chips">
+                        <div class="question-chip" data-question="टमाटर में कीट नियंत्रण">टमाटर में कीट नियंत्रण</div>
+                        <div class="question-chip" data-question="गेहूं की सिंचाई">गेहूं की सिंचाई</div>
+                        <div class="question-chip" data-question="धान की उन्नत किस्में">धान की उन्नत किस्में</div>
+                        <div class="question-chip" data-question="मृदा परीक्षण">मृदा परीक्षण</div>
+                    </div>
+                </div>
+                
+                <div class="chat-input-container">
+                    <input type="text" class="chat-input" id="chat-input" placeholder="Type your question here...">
+                    <button class="voice-btn" id="voice-btn">
+                        <i class="fas fa-microphone"></i>
+                    </button>
+                    <button class="send-btn" id="send-btn">
+                        <i class="fas fa-paper-plane"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>Krishi Saathi</h3>
+                    <p>Empowering small and marginal farmers with AI-based advisory services for better crop yield and sustainable farming practices.</p>
+                </div>
+                <div class="footer-section">
+                    <h3>Quick Links</h3>
+                    <p><a href="index.html" style="color: #fff;">Home</a></p>
+                    <p><a href="advisory.html" style="color: #fff;">Crop Advisory</a></p>
+                    <p><a href="pestdetection.html" style="color: #fff;">Pest Detection</a></p>
+                    <p><a href="market.html" style="color: #fff;">Market Prices</a></p>
+                </div>
+                <div class="footer-section">
+                    <h3>Contact Us</h3>
+                    <p><i class="fas fa-phone"></i> +91 1800-123-4567</p>
+                    <p><i class="fas fa-envelope"></i> support@krishisaathi.com</p>
+                    <p><i class="fas fa-map-marker-alt"></i> New Delhi, India</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2023 Krishi Saathi. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const chatInput = document.getElementById('chat-input');
+            const chatMessages = document.getElementById('chat-messages');
+            const voiceBtn = document.getElementById('voice-btn');
+            const sendBtn = document.getElementById('send-btn');
+            const voiceStatus = document.getElementById('voice-status');
+            const questionChips = document.querySelectorAll('.question-chip');
+            
+            // Speech synthesis setup
+            const speech = new SpeechSynthesisUtterance();
+            speech.lang = 'hi-IN';
+            speech.rate = 1;
+            speech.volume = 1;
+            speech.pitch = 1;
+            
+            // Update voice settings when changed
+            document.getElementById('voice-select').addEventListener('change', function() {
+                // This would need actual voice selection implementation
+                // For demo, we're just changing the pitch slightly
+                speech.pitch = this.value === 'male' ? 0.9 : 1.2;
+            });
+            
+            document.getElementById('speed-select').addEventListener('change', function() {
+                speech.rate = parseFloat(this.value);
+            });
+            
+            // Function to add message to chat
+            function addMessage(text, sender) {
+                const messageDiv = document.createElement('div');
+                messageDiv.classList.add('message');
+                messageDiv.classList.add(sender === 'bot' ? 'bot-message' : 'user-message');
+                
+                const messageText = document.createElement('p');
+                messageText.textContent = text;
+                messageDiv.appendChild(messageText);
+                
+                const messageTime = document.createElement('div');
+                messageTime.classList.add('message-time');
+                const now = new Date();
+                messageTime.textContent = now.toLocaleTimeString([], {hour: '2-digit', minute: '2-digit'});
+                messageDiv.appendChild(messageTime);
+                
+                chatMessages.appendChild(messageDiv);
+                chatMessages.scrollTop = chatMessages.scrollHeight;
+                
+                // Speak the message if it's from bot
+                if (sender === 'bot') {
+                    speech.text = text;
+                    window.speechSynthesis.speak(speech);
+                }
+            }
+            
+            // Function to get bot response
+            function getBotResponse(input) {
+                input = input.toLowerCase();
+                
+                if (input.includes('टमाटर') || input.includes('tomato')) {
+                    return "टमाटर की खेती के लिए भुरभुरी दोमट मिट्टी सबसे अच्छी होती है। बीज बोने से पहले खेत की 2-3 बार जुताई करें और 200-250 क्विंटल सड़ी हुई गोबर की खाद प्रति हेक्टेयर डालें। पौधों की रोपाई 60x45 सेमी की दूरी पर करें।";
+                } else if (input.includes('गेहूं') || input.includes('wheat')) {
+                    return "गेहूं की खेती के लिए दोमट मिट्टी उत्तम होती है। बुआाई से पहले खेत की अच्छी तरह जुताई करें। 100 किलोग्राम नाइट्रोजन, 50 किलोग्राम फॉस्फोरस और 40 किलोग्राम पोटाश प्रति हेक्टेयर डालें। समय पर सिंचाई करें।";
+                } else if (input.includes('धान') || input.includes('rice')) {
+                    return "धान की खेती के लिए चिकनी दोमट मिट्टी उपयुक्त होती है। धान की रोपाई जून-जुलाई में करें। 120 किलोग्राम नाइट्रोजन, 60 किलोग्राम फॉस्फोरस और 40 किलोग्राम पोटाश प्रति हेक्टेयर डालें। खेत में 5-7 सेमी पानी भरा रहने दें।";
+                } else if (input.includes('मृदा') || input.includes('soil')) {
+                    return "मृदा परीक्षण के लिए अपने नजदीकी कृषि विज्ञान केंद्र पर संपर्क करें। मिट्टी का नमूना लेते समय खेत के अलग-अलग स्थानों से 15-20 सेमी गहराई तक मिट्टी लें। मिट्टी की जांच के बाद ही उर्वरकों का प्रयोग करें।";
+                } else if (input.includes('कीट') || input.includes('pest')) {
+                    return "फसलों में कीट नियंत्रण के लिए समन्वित कीट प्रबंधन अपनाएं। नीम के तेल का घोल, गोमूत्र, और जैविक कीटनाशकों का प्रयोग करें। रासायनिक कीटनाशकों का प्रयोग केवल आवश्यकता पड़ने पर ही करें।";
+                } else if (input.includes('खाद') || input.includes('fertilizer')) {
+                    return "फसलों के लिए संतुलित मात्रा में उर्वरकों का प्रयोग करें। जैविक खाद जैसे गोबर की खाद, कम्पोस्ट, हरी खाद का अधिक से अधिक प्रयोग करें। रासायनिक उर्वरकों का प्रयोग मिट्टी परीक्षण के आधार पर ही करें।";
+                } else {
+                    return "मैं आपकी किस प्रकार सहायता कर सकता हूं? आप मुझसे फसलों, कीट प्रबंधन, खाद, सिंचाई, या किसी अन्य कृषि संबंधी विषय पर पूछ सकते हैं।";
+                }
+            }
+            
+            // Send message function
+            function sendMessage() {
+                if (chatInput.value.trim() !== '') {
+                    addMessage(chatInput.value, 'user');
+                    
+                    // Simulate bot response after a short delay
+                    setTimeout(() => {
+                        const response = getBotResponse(chatInput.value);
+                        addMessage(response, 'bot');
+                    }, 1000);
+                    
+                    chatInput.value = '';
+                }
+            }
+            
+            // Event listeners
+            sendBtn.addEventListener('click', sendMessage);
+            
+            chatInput.addEventListener('keypress', function(e) {
+                if (e.key === 'Enter') {
+                    sendMessage();
+                }
+            });
+            
+            // Voice recognition
+            let recognition = null;
+            if ('webkitSpeechRecognition' in window || 'SpeechRecognition' in window) {
+                recognition = new (window.SpeechRecognition || window.webkitSpeechRecognition)();
+                recognition.continuous = false;
+                recognition.lang = 'hi-IN';
+                
+                recognition.onstart = function() {
+                    voiceBtn.classList.add('listening');
+                    voiceStatus.style.display = 'block';
+                };
+                
+                recognition.onresult = function(event) {
+                    const transcript = event.results[0][0].transcript;
+                    chatInput.value = transcript;
+                    voiceBtn.classList.remove('listening');
+                    voiceStatus.style.display = 'none';
+                    
+                    // Auto-send after voice input
+                    setTimeout(sendMessage, 500);
+                };
+                
+                recognition.onerror = function(event) {
+                    console.error('Speech recognition error', event.error);
+                    voiceBtn.classList.remove('listening');
+                    voiceStatus.style.display = 'none';
+                };
+                
+                recognition.onend = function() {
+                    voiceBtn.classList.remove('listening');
+                    voiceStatus.style.display = 'none';
+                };
+                
+                voiceBtn.addEventListener('click', function() {
+                    if (voiceBtn.classList.contains('listening')) {
+                        recognition.stop();
+                    } else {
+                        recognition.start();
+                    }
+                });
+            } else {
+                // Browser doesn't support speech recognition
+                voiceBtn.addEventListener('click', function() {
+                    alert("Your browser doesn't support speech recognition. Please use Chrome or Edge.");
+                });
+            }
+            
+            // Quick question chips
+            questionChips.forEach(chip => {
+                chip.addEventListener('click', function() {
+                    chatInput.value = this.getAttribute('data-question');
+                    sendMessage();
+                });
+            });
+        });
+    </script>
+</body>
+</html>

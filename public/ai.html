@@ -1,0 +1,1208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Krishi Saathi - AI-Powered Crop Advisory for Farmers</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Poppins', sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background-color: #f5f7f9;
+            overflow-x: hidden;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        /* Header Styles */
+        header {
+            background: linear-gradient(to right, #2e7d32, #4caf50);
+            color: white;
+            padding: 15px 0;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+        
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .logo i {
+            font-size: 28px;
+            animation: pulse 2s infinite;
+        }
+        
+        .logo h1 {
+            font-size: 24px;
+            font-weight: 600;
+        }
+        
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 25px;
+        }
+        
+        nav a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+        
+        nav a:after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: -5px;
+            left: 0;
+            background-color: #ff9800;
+            transition: width 0.3s ease;
+        }
+        
+        nav a:hover:after {
+            width: 100%;
+        }
+        
+        .language-selector {
+            background: rgba(255, 255, 255, 0.2);
+            padding: 8px 15px;
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .language-selector:hover {
+            background: rgba(255, 255, 255, 0.3);
+        }
+        
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.6)), url('https://images.unsplash.com/photo-1530836369250-ef72a3f5cda8?ixlib=rb-4.0.3&auto=format&fit=crop&w=1350&q=80') no-repeat center center/cover;
+            padding: 100px 0;
+            color: white;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .hero-content {
+            position: relative;
+            max-width: 800px;
+            margin: 0 auto;
+            animation: fadeInUp 1s ease;
+        }
+        
+        .hero h2 {
+            font-size: 2.8rem;
+            margin-bottom: 20px;
+            font-weight: 700;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+        }
+        
+        .hero p {
+            font-size: 1.3rem;
+            margin-bottom: 30px;
+            text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.5);
+        }
+        
+        .cta-button {
+            display: inline-block;
+            background: #ff9800;
+            color: white;
+            padding: 15px 35px;
+            border-radius: 30px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 1.1rem;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(255, 152, 0, 0.3);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .cta-button:before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+            transition: 0.5s;
+        }
+        
+        .cta-button:hover:before {
+            left: 100%;
+        }
+        
+        .cta-button:hover {
+            background: #f57c00;
+            transform: translateY(-5px);
+            box-shadow: 0 8px 20px rgba(255, 152, 0, 0.4);
+        }
+        
+        /* AI Features Section */
+        .ai-features {
+            padding: 80px 0;
+            background: white;
+        }
+        
+        .section-title {
+            text-align: center;
+            margin-bottom: 50px;
+            color: #2e7d32;
+            font-size: 2.2rem;
+            font-weight: 700;
+            position: relative;
+        }
+        
+        .section-title:after {
+            content: '';
+            display: block;
+            width: 80px;
+            height: 4px;
+            background: #ff9800;
+            margin: 15px auto;
+            border-radius: 2px;
+        }
+        
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+        
+        .feature-card {
+            background: #f8f9fa;
+            border-radius: 15px;
+            padding: 30px;
+            text-align: center;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.08);
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+            border: 1px solid #eaeaea;
+        }
+        
+        .feature-card:before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 5px;
+            height: 0;
+            background: #4caf50;
+            transition: height 0.5s ease;
+        }
+        
+        .feature-card:hover:before {
+            height: 100%;
+        }
+        
+        .feature-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.1);
+        }
+        
+        .feature-icon {
+            background: #e8f5e9;
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 20px;
+            color: #2e7d32;
+            font-size: 30px;
+            transition: all 0.3s ease;
+        }
+        
+        .feature-card:hover .feature-icon {
+            background: #2e7d32;
+            color: white;
+            transform: scale(1.1) rotate(5deg);
+        }
+        
+        .feature-card h3 {
+            margin-bottom: 15px;
+            color: #333;
+            font-size: 1.4rem;
+        }
+        
+        /* AI Crop Advisor Section */
+        .ai-advisor {
+            padding: 80px 0;
+            background: linear-gradient(to right, #e8f5e9, #f1f8e9);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .ai-advisor:before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -50%;
+            width: 100%;
+            height: 200%;
+            background: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width="100" height="100" opacity="0.05"><text x="0" y="50" font-family="Arial" font-size="10" fill="%232e7d32">AI</text></svg>');
+            animation: rotate 120s linear infinite;
+            opacity: 0.1;
+        }
+        
+        .advisor-container {
+            display: flex;
+            gap: 40px;
+            align-items: center;
+            position: relative;
+            z-index: 1;
+        }
+        
+        .advisor-image {
+            flex: 1;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.1);
+            transform: perspective(1000px) rotateY(-5deg);
+            transition: transform 0.5s ease;
+        }
+        
+        .advisor-image:hover {
+            transform: perspective(1000px) rotateY(0);
+        }
+        
+        .advisor-image img {
+            width: 100%;
+            height: auto;
+            display: block;
+            transition: transform 0.5s ease;
+        }
+        
+        .advisor-image:hover img {
+            transform: scale(1.05);
+        }
+        
+        .advisor-content {
+            flex: 1;
+        }
+        
+        .advisor-content h2 {
+            color: #2e7d32;
+            margin-bottom: 20px;
+            font-size: 2rem;
+            font-weight: 700;
+        }
+        
+        .input-group {
+            margin-bottom: 20px;
+            position: relative;
+        }
+        
+        .input-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 500;
+            color: #555;
+        }
+        
+        .input-group select, .input-group input {
+            width: 100%;
+            padding: 15px 20px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            font-family: 'Poppins', sans-serif;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+            background: white;
+        }
+        
+        .input-group select:focus, .input-group input:focus {
+            outline: none;
+            border-color: #4caf50;
+            box-shadow: 0 0 0 3px rgba(76, 175, 80, 0.2);
+        }
+        
+        .analyze-btn {
+            background: linear-gradient(to right, #2e7d32, #4caf50);
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            border-radius: 8px;
+            font-family: 'Poppins', sans-serif;
+            font-weight: 500;
+            font-size: 1.1rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            box-shadow: 0 4px 15px rgba(46, 125, 50, 0.3);
+        }
+        
+        .analyze-btn:hover {
+            background: linear-gradient(to right, #1b5e20, #2e7d32);
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(46, 125, 50, 0.4);
+        }
+        
+        .analyze-btn:active {
+            transform: translateY(0);
+        }
+        
+        /* AI Results Animation */
+        .ai-results {
+            margin-top: 30px;
+            background: white;
+            border-radius: 15px;
+            padding: 25px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            animation: fadeIn 0.5s ease;
+            border-left: 5px solid #4caf50;
+        }
+        
+        .ai-results h3 {
+            color: #2e7d32;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .ai-results h3 i {
+            color: #ff9800;
+        }
+        
+        .ai-results p {
+            margin-bottom: 10px;
+            display: flex;
+        }
+        
+        .ai-results strong {
+            min-width: 180px;
+            display: inline-block;
+            color: #555;
+        }
+        
+        /* AI Chatbot Section */
+        .ai-chatbot {
+            padding: 80px 0;
+            background: white;
+        }
+        
+        .chatbot-container {
+            display: flex;
+            gap: 40px;
+        }
+        
+        .chatbot-interface {
+            flex: 1;
+            background: #f8f9fa;
+            border-radius: 15px;
+            padding: 25px;
+            height: 450px;
+            display: flex;
+            flex-direction: column;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            border: 1px solid #eaeaea;
+        }
+        
+        .chat-header {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 20px;
+            padding-bottom: 15px;
+            border-bottom: 1px solid #eee;
+        }
+        
+        .chat-header img {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+        }
+        
+        .chat-header h3 {
+            color: #2e7d32;
+        }
+        
+        .chat-messages {
+            flex: 1;
+            overflow-y: auto;
+            padding: 15px;
+            background: white;
+            border-radius: 12px;
+            margin-bottom: 15px;
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+        
+        .message {
+            padding: 12px 16px;
+            border-radius: 18px;
+            max-width: 80%;
+            animation: fadeIn 0.3s ease;
+            position: relative;
+            line-height: 1.5;
+        }
+        
+        .bot-message {
+            background: #e8f5e9;
+            align-self: flex-start;
+            border-bottom-left-radius: 4px;
+        }
+        
+        .user-message {
+            background: #bbdefb;
+            align-self: flex-end;
+            border-bottom-right-radius: 4px;
+        }
+        
+        .chat-input {
+            display: flex;
+            gap: 10px;
+        }
+        
+        .chat-input input {
+            flex: 1;
+            padding: 15px 20px;
+            border: 1px solid #ddd;
+            border-radius: 30px;
+            font-family: 'Poppins', sans-serif;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+        }
+        
+        .chat-input input:focus {
+            outline: none;
+            border-color: #4caf50;
+            box-shadow: 0 0 0 3px rgba(76, 175, 80, 0.2);
+        }
+        
+        .voice-btn {
+            background: #ff9800;
+            color: white;
+            border: none;
+            width: 55px;
+            height: 55px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 10px rgba(255, 152, 0, 0.3);
+        }
+        
+        .voice-btn:hover {
+            background: #f57c00;
+            transform: scale(1.05);
+        }
+        
+        .voice-btn.listening {
+            animation: pulse 1.5s infinite;
+            background: #f44336;
+        }
+        
+        /* Language Selector Modal */
+        .language-modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.5);
+            z-index: 2000;
+            justify-content: center;
+            align-items: center;
+        }
+        
+        .modal-content {
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            width: 90%;
+            max-width: 500px;
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.2);
+            animation: modalFadeIn 0.3s ease;
+        }
+        
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+        
+        .close-modal {
+            background: none;
+            border: none;
+            font-size: 24px;
+            cursor: pointer;
+            color: #777;
+        }
+        
+        .language-options {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+            gap: 15px;
+        }
+        
+        .language-option {
+            padding: 15px;
+            border: 1px solid #eee;
+            border-radius: 8px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .language-option:hover {
+            background: #e8f5e9;
+            border-color: #4caf50;
+            transform: translateY(-3px);
+        }
+        
+        /* Footer */
+        footer {
+            background: #333;
+            color: white;
+            padding: 60px 0 20px;
+        }
+        
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+            margin-bottom: 30px;
+        }
+        
+        .footer-section h3 {
+            margin-bottom: 20px;
+            font-size: 1.3rem;
+            position: relative;
+            padding-bottom: 10px;
+        }
+        
+        .footer-section h3:after {
+            content: '';
+            position: absolute;
+            left: 0;
+            bottom: 0;
+            width: 40px;
+            height: 3px;
+            background: #ff9800;
+        }
+        
+        .footer-section p {
+            margin-bottom: 10px;
+        }
+        
+        .footer-section a {
+            color: #ddd;
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+        
+        .footer-section a:hover {
+            color: #ff9800;
+            padding-left: 5px;
+        }
+        
+        .footer-bottom {
+            text-align: center;
+            padding-top: 20px;
+            border-top: 1px solid #555;
+            font-size: 0.9rem;
+            color: #aaa;
+        }
+        
+        /* Animations */
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+            100% { transform: scale(1); }
+        }
+        
+        @keyframes rotate {
+            from { transform: rotate(0); }
+            to { transform: rotate(360deg); }
+        }
+        
+        @keyframes modalFadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(-50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        /* Responsive Design */
+        @media (max-width: 992px) {
+            .hero h2 {
+                font-size: 2.2rem;
+            }
+            
+            .advisor-container, .chatbot-container {
+                flex-direction: column;
+            }
+            
+            .advisor-image {
+                margin-bottom: 30px;
+                transform: none;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .header-content {
+                flex-direction: column;
+                gap: 15px;
+            }
+            
+            nav ul {
+                gap: 15px;
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+            
+            .hero h2 {
+                font-size: 1.8rem;
+            }
+            
+            .hero p {
+                font-size: 1.1rem;
+            }
+            
+            .section-title {
+                font-size: 1.8rem;
+            }
+            
+            .feature-card {
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container header-content">
+            <div class="logo">
+                <i class="fas fa-seedling"></i>
+                <h1>Krishi Mitra</h1>
+            </div>
+            <nav>
+                <ul>
+                    <li><a href="#">Home</a></li>
+                    <li><a href="#ai-advisor">AI Advisor</a></li>
+                    <li><a href="#ai-chatbot">AI Assistant</a></li>
+                    <li><a href="market.html">Market Prices</a></li>
+                    <li><a href="whether.html">Weather</a></li>
+                </ul>
+            </nav>
+            <div class="language-selector" id="language-selector">
+                <i class="fas fa-globe"></i>
+                <span>English</span>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container hero-content">
+            <h2>AI-Powered Crop Advisory for Farmers</h2>
+            <p>Get personalized, AI-powered advice for crop selection, pest control, and fertilizer use in your local language</p>
+            <a href="#ai-advisor" class="cta-button">Get Started <i class="fas fa-arrow-right"></i></a>
+        </div>
+    </section>
+
+    <!-- AI Features Section -->
+    <section class="ai-features">
+        <div class="container">
+            <h2 class="section-title">Our AI-Powered Features</h2>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-robot"></i>
+                    </div>
+                    <h3>AI Crop Selection</h3>
+                    <p>Our AI analyzes soil, weather, and market data to recommend the best crops for your farm</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-bug"></i>
+                    </div>
+                    <h3>Pest Detection</h3>
+                    <p>Upload images to identify pests and diseases with AI and get treatment solutions</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-flask"></i>
+                    </div>
+                    <h3>Fertilizer Advisor</h3>
+                    <p>AI calculates optimal fertilizer requirements based on your soil and crop needs</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-cloud-sun-rain"></i>
+                    </div>
+                    <h3>Weather Intelligence</h3>
+                    <p>AI-powered weather predictions and alerts specific to your location</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-language"></i>
+                    </div>
+                    <h3>Multilingual AI</h3>
+                    <p>Get advice in your local language with voice support powered by AI</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-chart-line"></i>
+                    </div>
+                    <h3>Yield Prediction</h3>
+                    <p>AI algorithms predict your crop yield based on multiple factors</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- AI Crop Advisor Section -->
+    <section class="ai-advisor" id="ai-advisor">
+        <div class="container">
+            <h2 class="section-title">AI Crop Advisor</h2>
+            <div class="advisor-container">
+                <div class="advisor-image">
+                    <img src="download.jpeg" alt="AI analyzing crop data">
+                </div>
+                <div class="advisor-content">
+                    <h2>Get AI-Powered Crop Recommendations</h2>
+                    <p>Our advanced AI analyzes multiple factors to give you the best crop advice for your farm</p>
+                    
+                    <div class="input-group">
+                        <label for="soil-type"><i class="fas fa-tint"></i> Soil Type</label>
+                        <select id="soil-type">
+                            <option value="">Select Soil Type</option>
+                            <option value="alluvial">Alluvial Soil</option>
+                            <option value="black">Black Soil</option>
+                            <option value="red">Red Soil</option>
+                            <option value="laterite">Laterite Soil</option>
+                            <option value="mountain">Mountain Soil</option>
+                        </select>
+                    </div>
+                    
+                    <div class="input-group">
+                        <label for="region"><i class="fas fa-map-marker-alt"></i> Region</label>
+                        <select id="region">
+                            <option value="">Select Your Region</option>
+                            <option value="north">North India</option>
+                            <option value="south">South India</option>
+                            <option value="east">East India</option>
+                            <option value="west">West India</option>
+                            <option value="northeast">Northeast India</option>
+                        </select>
+                    </div>
+                    
+                    <div class="input-group">
+                        <label for="season"><i class="fas fa-cloud-sun"></i> Season</label>
+                        <select id="season">
+                            <option value="">Select Current Season</option>
+                            <option value="kharif">Kharif (June-October)</option>
+                            <option value="rabi">Rabi (November-April)</option>
+                            <option value="zaid">Zaid (March-June)</option>
+                        </select>
+                    </div>
+                    
+                    <button class="analyze-btn" id="analyze-btn">
+                        <i class="fas fa-brain"></i> Analyze with AI
+                    </button>
+                    
+                    <!-- AI Results Container -->
+                    <div id="ai-results" class="ai-results" style="display: none;">
+                        <h3><i class="fas fa-seedling"></i> AI Recommendations for <span id="selected-region"></span></h3>
+                        <p><strong>Recommended Crops:</strong> <span id="ai-crops"></span></p>
+                        <p><strong>Optimal Planting Time:</strong> <span id="ai-planting-time"></span></p>
+                        <p><strong>Fertilizer Requirements:</strong> <span id="ai-fertilizer"></span></p>
+                        <p><strong>Expected Yield:</strong> <span id="ai-yield"></span></p>
+                        <p><strong>AI Confidence Level:</strong> <span id="ai-confidence"></span></p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- AI Chatbot Section -->
+    <section class="ai-chatbot" id="ai-chatbot">
+        <div class="container">
+            <h2 class="section-title">AI Farming Assistant</h2>
+            <div class="chatbot-container">
+                <div class="chatbot-interface">
+                    <div class="chat-header">
+                        <i class="fas fa-robot" style="font-size: 32px; color: #4caf50;"></i>
+                        <h3>Krishi AI Assistant</h3>
+                    </div>
+                    <div class="chat-messages">
+                        <div class="message bot-message">
+                            Hello! I'm your AI farming assistant. How can I help you with your crops today?
+                        </div>
+                        <div class="message user-message">
+                            How do I protect my tomatoes from pests?
+                        </div>
+                        <div class="message bot-message">
+                            For tomato pest control, I recommend: <br>
+                            1. Use neem oil spray every 10-14 days <br>
+                            2. Introduce beneficial insects like ladybugs <br>
+                            3. Remove affected leaves immediately <br>
+                            4. Practice crop rotation
+                        </div>
+                    </div>
+                    <div class="chat-input">
+                        <input type="text" placeholder="Ask about crops, pests, fertilizers..." id="chat-input">
+                        <button class="voice-btn" id="chat-voice-btn"><i class="fas fa-microphone"></i></button>
+                    </div>
+                </div>
+                <div class="advisor-content">
+                    <h2>Ask Our AI in Your Language</h2>
+                    <p>The Krishi AI Assistant understands multiple Indian languages and can provide voice responses.</p>
+                    
+                    <div class="input-group">
+                        <label for="chat-language"><i class="fas fa-language"></i> Select Language</label>
+                        <select id="chat-language">
+                            <option value="hindi">Hindi</option>
+                            <option value="english">English</option>
+                            <option value="punjabi">Punjabi</option>
+                            <option value="tamil">Tamil</option>
+                            <option value="telugu">Telugu</option>
+                            <option value="bengali">Bengali</option>
+                            <option value="marathi">Marathi</option>
+                        </select>
+                    </div>
+                    
+                    <div class="input-group">
+                        <label for="quick-questions"><i class="fas fa-question-circle"></i> Quick Questions</label>
+                        <select id="quick-questions">
+                            <option value="">Select a common question</option>
+                            <option value="pest">How to control pests naturally?</option>
+                            <option value="fertilizer">When to apply fertilizer to wheat?</option>
+                            <option value="watering">How often should I water my crops?</option>
+                            <option value="soil">How to improve soil health?</option>
+                        </select>
+                    </div>
+                    
+                    <button class="analyze-btn">
+                        <i class="fas fa-volume-up"></i> Voice Response
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Language Selector Modal -->
+    <div class="language-modal" id="language-modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Select Your Language</h3>
+                <button class="close-modal" id="close-modal">&times;</button>
+            </div>
+            <div class="language-options">
+                <div class="language-option" data-lang="hindi">Hindi</div>
+                <div class="language-option" data-lang="english">English</div>
+                <div class="language-option" data-lang="punjabi">Punjabi</div>
+                <div class="language-option" data-lang="tamil">Tamil</div>
+                <div class="language-option" data-lang="telugu">Telugu</div>
+                <div class="language-option" data-lang="bengali">Bengali</div>
+                <div class="language-option" data-lang="marathi">Marathi</div>
+                <div class="language-option" data-lang="gujarati">Gujarati</div>
+                <div class="language-option" data-lang="kannada">Kannada</div>
+                <div class="language-option" data-lang="malayalam">Malayalam</div>
+                <div class="language-option" data-lang="odia">Odia</div>
+                <div class="language-option" data-lang="urdu">Urdu</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>Krishi Saathi</h3>
+                    <p>Empowering farmers with AI-based advisory services for better crop yield and sustainable farming practices.</p>
+                </div>
+                <div class="footer-section">
+                    <h3>Quick Links</h3>
+                    <p><a href="#">Home</a></p>
+                    <p><a href="#ai-advisor">AI Advisor</a></p>
+                    <p><a href="#ai-chatbot">AI Assistant</a></p>
+                    <p><a href="#">Market Prices</a></p>
+                    <p><a href="#">Weather</a></p>
+                </div>
+                <div class="footer-section">
+                    <h3>Contact Us</h3>
+                    <p><i class="fas fa-phone"></i> +91 1800-123-4567</p>
+                    <p><i class="fas fa-envelope"></i> support@krishisaathi.com</p>
+                    <p><i class="fas fa-map-marker-alt"></i> New Delhi, India</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2023 Krishi Saathi. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Language selector functionality
+            const languageSelector = document.getElementById('language-selector');
+            const languageModal = document.getElementById('language-modal');
+            const closeModal = document.getElementById('close-modal');
+            const languageOptions = document.querySelectorAll('.language-option');
+            
+            languageSelector.addEventListener('click', function() {
+                languageModal.style.display = 'flex';
+            });
+            
+            closeModal.addEventListener('click', function() {
+                languageModal.style.display = 'none';
+            });
+            
+            languageOptions.forEach(option => {
+                option.addEventListener('click', function() {
+                    const lang = this.getAttribute('data-lang');
+                    const langText = this.textContent;
+                    
+                    document.querySelector('.language-selector span').textContent = langText;
+                    languageModal.style.display = 'none';
+                    
+                    // Show language change confirmation
+                    showNotification(`Language changed to ${langText}`);
+                });
+            });
+            
+            // AI Analysis functionality
+            const analyzeBtn = document.getElementById('analyze-btn');
+            const aiResults = document.getElementById('ai-results');
+            
+            analyzeBtn.addEventListener('click', function() {
+                const soilType = document.getElementById('soil-type').value;
+                const region = document.getElementById('region').value;
+                const season = document.getElementById('season').value;
+                
+                if (!soilType || !region || !season) {
+                    showNotification('Please select all fields for AI analysis', 'error');
+                    return;
+                }
+                
+                // Show analyzing animation
+                analyzeBtn.innerHTML = '<i class="fas fa-cog fa-spin"></i> Analyzing...';
+                analyzeBtn.disabled = true;
+                
+                // Simulate AI processing
+                setTimeout(() => {
+                    // Show results
+                    aiResults.style.display = 'block';
+                    
+                    // Set sample AI recommendations based on selection
+                    const regionText = document.getElementById('region').options[document.getElementById('region').selectedIndex].text;
+                    document.getElementById('selected-region').textContent = regionText;
+                    
+                    if (region === 'north' && season === 'rabi') {
+                        document.getElementById('ai-crops').textContent = 'Wheat, Mustard, Barley, Peas';
+                        document.getElementById('ai-planting-time').textContent = 'November to December';
+                        document.getElementById('ai-fertilizer').textContent = 'N:P:K 120:60:40 kg/ha + 10t Farm Yard Manure';
+                        document.getElementById('ai-yield').textContent = '4.5-5.5 tons/ha for wheat';
+                        document.getElementById('ai-confidence').textContent = '92% based on current conditions';
+                    } else if (region === 'south' && season === 'kharif') {
+                        document.getElementById('ai-crops').textContent = 'Rice, Cotton, Sugarcane, Pulses';
+                        document.getElementById('ai-planting-time').textContent = 'June to July';
+                        document.getElementById('ai-fertilizer').textContent = 'N:P:K 100:50:50 kg/ha + Green Manuring';
+                        document.getElementById('ai-yield').textContent = '3.5-4.5 tons/ha for rice';
+                        document.getElementById('ai-confidence').textContent = '89% based on current conditions';
+                    } else {
+                        document.getElementById('ai-crops').textContent = 'Multiple crops suitable for your region';
+                        document.getElementById('ai-planting-time').textContent = 'Varies by crop selection';
+                        document.getElementById('ai-fertilizer').textContent = 'Balanced fertilizer based on soil test';
+                        document.getElementById('ai-yield').textContent = '3.5-5 tons/ha depending on crop';
+                        document.getElementById('ai-confidence').textContent = '85% based on current conditions';
+                    }
+                    
+                    // Reset button
+                    analyzeBtn.innerHTML = '<i class="fas fa-brain"></i> Analyze with AI';
+                    analyzeBtn.disabled = false;
+                    
+                    // Scroll to results
+                    aiResults.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                    
+                }, 2000);
+            });
+            
+            // Chatbot functionality
+            const chatInput = document.querySelector('.chat-input input');
+            const chatMessages = document.querySelector('.chat-messages');
+            const voiceBtn = document.getElementById('chat-voice-btn');
+            
+            chatInput.addEventListener('keypress', function(e) {
+                if (e.key === 'Enter' && this.value.trim() !== '') {
+                    addMessage(this.value, 'user');
+                    
+                    // Simulate AI response after a short delay
+                    setTimeout(() => {
+                        addMessage(getAIResponse(this.value), 'bot');
+                    }, 1000);
+                    
+                    this.value = '';
+                }
+            });
+            
+            voiceBtn.addEventListener('click', function() {
+                this.classList.toggle('listening');
+                if (this.classList.contains('listening')) {
+                    // Start listening
+                    addMessage("Listening... Speak now", 'bot');
+                    
+                    // Simulate voice response after a short delay
+                    setTimeout(() => {
+                        const lang = document.getElementById('chat-language').value;
+                        const langName = document.getElementById('chat-language').options[document.getElementById('chat-language').selectedIndex].text;
+                        
+                        addMessage(`I'm listening in ${langName}. Please ask your question about farming.`, 'bot');
+                    }, 1500);
+                } else {
+                    // Stop listening
+                    addMessage("Stopped listening", 'bot');
+                }
+            });
+            
+            // Quick questions selector
+            const quickQuestions = document.getElementById('quick-questions');
+            quickQuestions.addEventListener('change', function() {
+                if (this.value) {
+                    const question = this.options[this.selectedIndex].text;
+                    addMessage(question, 'user');
+                    
+                    // Simulate AI response
+                    setTimeout(() => {
+                        addMessage(getAIResponse(this.value), 'bot');
+                    }, 1000);
+                    
+                    this.value = "";
+                }
+            });
+            
+            function addMessage(text, sender) {
+                const messageDiv = document.createElement('div');
+                messageDiv.classList.add('message');
+                messageDiv.classList.add(sender === 'bot' ? 'bot-message' : 'user-message');
+                messageDiv.textContent = text;
+                
+                chatMessages.appendChild(messageDiv);
+                chatMessages.scrollTop = chatMessages.scrollHeight;
+            }
+            
+            function getAIResponse(input) {
+                input = input.toLowerCase();
+                
+                if (input.includes('pest') || input.includes('कीट')) {
+                    return "For natural pest control, I recommend: 1) Neem oil spray (2ml/liter water) every 10 days, 2) Garlic-chili solution, 3) Introduce beneficial insects like ladybugs, 4) Practice crop rotation, and 5) Remove affected plant parts immediately.";
+                } else if (input.includes('fertilizer') || input.includes('खाद')) {
+                    return "The best fertilizer practice depends on your crop and soil. Generally: 1) Conduct soil testing first, 2) Use organic compost (10-15 tons/ha), 3) For wheat: N:P:K 120:60:40 kg/ha, 4) For rice: N:P:K 100:50:50 kg/ha, 5) Foliar sprays for micronutrients.";
+                } else if (input.includes('water') || input.includes('पानी')) {
+                    return "Water requirements vary by crop: 1) Rice: Continuous flooding (2-5cm water depth), 2) Wheat: 4-6 irrigations (critical stages: crown root, tillering, flowering), 3) Most vegetables: 2-3 times weekly (keep soil moist but not waterlogged), 4) Always check soil moisture 2-3 inches deep.";
+                } else if (input.includes('soil') || input.includes('मिट्टी')) {
+                    return "To improve soil health: 1) Add organic matter (compost, manure), 2) Practice crop rotation, 3) Use green manure crops, 4) Minimize tillage, 5) Maintain soil cover, 6) Test soil every 2-3 years, 7) Maintain proper pH (6.0-7.5 for most crops).";
+                } else {
+                    return "I can help with information about crop cultivation, soil management, pest control, and fertilizer usage. Please ask a specific question about your farming needs.";
+                }
+            }
+            
+            // Helper function to show notifications
+            function showNotification(message, type = 'success') {
+                // Create notification element
+                const notification = document.createElement('div');
+                notification.textContent = message;
+                notification.style.position = 'fixed';
+                notification.style.bottom = '20px';
+                notification.style.right = '20px';
+                notification.style.padding = '15px 20px';
+                notification.style.borderRadius = '5px';
+                notification.style.color = 'white';
+                notification.style.zIndex = '1000';
+                notification.style.boxShadow = '0 5px 15px rgba(0, 0, 0, 0.2)';
+                notification.style.animation = 'fadeIn 0.3s ease';
+                
+                if (type === 'success') {
+                    notification.style.background = '#4caf50';
+                } else {
+                    notification.style.background = '#f44336';
+                }
+                
+                document.body.appendChild(notification);
+                
+                // Remove notification after 3 seconds
+                setTimeout(() => {
+                    notification.style.animation = 'fadeIn 0.3s ease reverse';
+                    setTimeout(() => {
+                        document.body.removeChild(notification);
+                    }, 300);
+                }, 3000);
+            }
+            
+            // Close modal when clicking outside
+            window.addEventListener('click', function(event) {
+                if (event.target === languageModal) {
+                    languageModal.style.display = 'none';
+                }
+            });
+        });
+    </script>
+</body>
+</html>

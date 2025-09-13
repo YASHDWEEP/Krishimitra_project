@@ -1,0 +1,571 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pest Detection - Krishi Saathi</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Poppins', sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background-color: #f5f7f9;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        /* Header Styles */
+        header {
+            background: linear-gradient(to right, #2e7d32, #4caf50);
+            color: white;
+            padding: 15px 0;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
+        
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .logo i {
+            font-size: 28px;
+        }
+        
+        .logo h1 {
+            font-size: 24px;
+            font-weight: 600;
+        }
+        
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 25px;
+        }
+        
+        nav a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            transition: all 0.3s ease;
+        }
+        
+        nav a:hover {
+            color: #e8f5e9;
+        }
+        
+        .language-selector {
+            background: rgba(255, 255, 255, 0.2);
+            padding: 8px 15px;
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            cursor: pointer;
+        }
+        
+        /* Main Section */
+        .main-section {
+            padding: 60px 0;
+            background: white;
+        }
+        
+        .section-title {
+            text-align: center;
+            margin-bottom: 40px;
+            color: #2e7d32;
+            font-size: 2rem;
+            font-weight: 700;
+        }
+        
+        .detection-container {
+            display: flex;
+            gap: 40px;
+            margin-bottom: 50px;
+        }
+        
+        .upload-area {
+            flex: 1;
+            border: 2px dashed #2e7d32;
+            border-radius: 10px;
+            padding: 30px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            background: #f8f9fa;
+        }
+        
+        .upload-area:hover {
+            background: #e8f5e9;
+        }
+        
+        .upload-icon {
+            font-size: 50px;
+            color: #2e7d32;
+            margin-bottom: 20px;
+        }
+        
+        .upload-area h3 {
+            margin-bottom: 10px;
+            color: #2e7d32;
+        }
+        
+        .result-area {
+            flex: 1;
+            background: #f8f9fa;
+            border-radius: 10px;
+            padding: 30px;
+        }
+        
+        .result-placeholder {
+            text-align: center;
+            color: #6c757d;
+        }
+        
+        .result-content {
+            display: none;
+        }
+        
+        .pest-image {
+            width: 100%;
+            border-radius: 8px;
+            margin-bottom: 20px;
+        }
+        
+        .pest-details h3 {
+            color: #2e7d32;
+            margin-bottom: 15px;
+        }
+        
+        .detail-item {
+            margin-bottom: 10px;
+        }
+        
+        .detail-item strong {
+            display: inline-block;
+            width: 150px;
+        }
+        
+        /* History Section */
+        .history-section {
+            padding: 60px 0;
+            background: #e8f5e9;
+        }
+        
+        .history-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 20px;
+        }
+        
+        .history-card {
+            background: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            transition: all 0.3s ease;
+        }
+        
+        .history-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+        }
+        
+        .history-image {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+        }
+        
+        .history-content {
+            padding: 20px;
+        }
+        
+        .history-content h3 {
+            color: #2e7d32;
+            margin-bottom: 10px;
+        }
+        
+        .history-date {
+            color: #6c757d;
+            font-size: 0.9rem;
+            margin-bottom: 10px;
+        }
+        
+        /* Animation for detection */
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+            100% { transform: scale(1); }
+        }
+        
+        .detecting {
+            animation: pulse 1.5s infinite;
+            text-align: center;
+            color: #2e7d32;
+            font-weight: 500;
+        }
+        
+        /* Footer */
+        footer {
+            background: #333;
+            color: white;
+            padding: 50px 0 20px;
+        }
+        
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+            margin-bottom: 30px;
+        }
+        
+        .footer-section h3 {
+            margin-bottom: 20px;
+            font-size: 1.2rem;
+        }
+        
+        .footer-section p {
+            margin-bottom: 10px;
+        }
+        
+        .footer-bottom {
+            text-align: center;
+            padding-top: 20px;
+            border-top: 1px solid #555;
+        }
+        
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .header-content {
+                flex-direction: column;
+                gap: 15px;
+            }
+            
+            nav ul {
+                gap: 15px;
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+            
+            .detection-container {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container header-content">
+            <div class="logo">
+                <i class="fas fa-seedling"></i>
+                <h1>Krishi Saathi - Pest Detection</h1>
+            </div>
+            <nav>
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="index.html#advisory">Advisory</a></li>
+                    <li><a href="#" class="active">Pest Detection</a></li>
+                    <li><a href="market.html">Market Prices</a></li>
+                    <li><a href="weather.html">Weather</a></li>
+                </ul>
+            </nav>
+            <div class="language-selector">
+                <i class="fas fa-globe"></i>
+                <span>English</span>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Section -->
+    <section class="main-section">
+        <div class="container">
+            <h2 class="section-title">AI-Powered Pest Detection</h2>
+            <div class="detection-container">
+                <div class="upload-area" id="upload-area">
+                    <div class="upload-icon">
+                        <i class="fas fa-cloud-upload-alt"></i>
+                    </div>
+                    <h3>Upload Crop Image</h3>
+                    <p>Click here or drag and drop an image of affected crops/leaves</p>
+                    <input type="file" id="pest-upload" accept="image/*" style="display: none;">
+                </div>
+                <div class="result-area">
+                    <div class="result-placeholder" id="result-placeholder">
+                        <i class="fas fa-bug" style="font-size: 50px; margin-bottom: 20px;"></i>
+                        <h3>Pest Detection Results</h3>
+                        <p>Upload an image to detect pests and get treatment recommendations</p>
+                    </div>
+                    <div id="detecting" class="detecting" style="display: none;">
+                        <i class="fas fa-spinner fa-spin"></i>
+                        <p>Analyzing image for pests...</p>
+                    </div>
+                    <div class="result-content" id="result-content">
+                        <img src="" alt="Detected pest" class="pest-image" id="pest-image">
+                        <div class="pest-details">
+                            <h3 id="pest-name">Pest Name</h3>
+                            <div class="detail-item">
+                                <strong>Confidence:</strong> <span id="confidence">92%</span>
+                            </div>
+                            <div class="detail-item">
+                                <strong>Affected Crop:</strong> <span id="affected-crop">Tomato</span>
+                            </div>
+                            <div class="detail-item">
+                                <strong>Recommended Treatment:</strong> <span id="treatment">Neem oil spray every 7 days</span>
+                            </div>
+                            <div class="detail-item">
+                                <strong>Prevention Tips:</strong> <span id="prevention">Maintain proper spacing between plants for air circulation</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- History Section -->
+    <section class="history-section">
+        <div class="container">
+            <h2 class="section-title">Previous Detections</h2>
+            <div class="history-grid" id="history-grid">
+                <!-- History items will be dynamically added here -->
+                <div class="history-card">
+                    <img src="https://images.unsplash.com/photo-1518623380242-3914e84a9459?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80" alt="Previous detection" class="history-image">
+                    <div class="history-content">
+                        <h3>Aphids</h3>
+                        <p class="history-date">Detected on: 12 Oct 2023</p>
+                        <p>Tomato plants - 92% confidence</p>
+                    </div>
+                </div>
+                <div class="history-card">
+                    <img src="https://images.unsplash.com/photo-1594644465939-4e805408e50e?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80" alt="Previous detection" class="history-image">
+                    <div class="history-content">
+                        <h3>Leaf Miner</h3>
+                        <p class="history-date">Detected on: 8 Oct 2023</p>
+                        <p>Potato plants - 85% confidence</p>
+                    </div>
+                </div>
+                <div class="history-card">
+                    <img src="https://images.unsplash.com/photo-1552162866-2df514a2a2b1?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80" alt="Previous detection" class="history-image">
+                    <div class="history-content">
+                        <h3>Powdery Mildew</h3>
+                        <p class="history-date">Detected on: 5 Oct 2023</p>
+                        <p>Cucumber plants - 88% confidence</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>Krishi Saathi</h3>
+                    <p>Empowering small and marginal farmers with AI-based advisory services for better crop yield and sustainable farming practices.</p>
+                </div>
+                <div class="footer-section">
+                    <h3>Quick Links</h3>
+                    <p><a href="index.html" style="color: #fff;">Home</a></p>
+                    <p><a href="index.html#advisory" style="color: #fff;">Crop Advisory</a></p>
+                    <p><a href="#" style="color: #fff;">Pest Detection</a></p>
+                    <p><a href="market.html" style="color: #fff;">Market Prices</a></p>
+                </div>
+                <div class="footer-section">
+                    <h3>Contact Us</h3>
+                    <p><i class="fas fa-phone"></i> +91 1800-123-4567</p>
+                    <p><i class="fas fa-envelope"></i> support@krishisaathi.com</p>
+                    <p><i class="fas fa-map-marker-alt"></i> New Delhi, India</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2023 Krishi Saathi. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const uploadArea = document.getElementById('upload-area');
+            const pestUpload = document.getElementById('pest-upload');
+            const resultPlaceholder = document.getElementById('result-placeholder');
+            const detecting = document.getElementById('detecting');
+            const resultContent = document.getElementById('result-content');
+            const pestImage = document.getElementById('pest-image');
+            const pestName = document.getElementById('pest-name');
+            const confidence = document.getElementById('confidence');
+            const affectedCrop = document.getElementById('affected-crop');
+            const treatment = document.getElementById('treatment');
+            const prevention = document.getElementById('prevention');
+            const historyGrid = document.getElementById('history-grid');
+            
+            // Upload functionality
+            uploadArea.addEventListener('click', function() {
+                pestUpload.click();
+            });
+            
+            uploadArea.addEventListener('dragover', function(e) {
+                e.preventDefault();
+                this.style.background = '#e8f5e9';
+            });
+            
+            uploadArea.addEventListener('dragleave', function() {
+                this.style.background = '#f8f9fa';
+            });
+            
+            uploadArea.addEventListener('drop', function(e) {
+                e.preventDefault();
+                this.style.background = '#f8f9fa';
+                
+                if (e.dataTransfer.files.length) {
+                    handleImageUpload(e.dataTransfer.files[0]);
+                }
+            });
+            
+            pestUpload.addEventListener('change', function() {
+                if (this.files && this.files[0]) {
+                    handleImageUpload(this.files[0]);
+                }
+            });
+            
+            function handleImageUpload(file) {
+                // Show detecting message
+                resultPlaceholder.style.display = 'none';
+                detecting.style.display = 'block';
+                resultContent.style.display = 'none';
+                
+                // Create a preview of the uploaded image
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    // This is where you would send the image to your backend API
+                    // For demonstration, we'll simulate an API response after a delay
+                    
+                    // Simulate API call delay
+                    setTimeout(() => {
+                        // Hide detecting and show results
+                        detecting.style.display = 'none';
+                        resultContent.style.display = 'block';
+                        
+                        // Set the uploaded image as preview
+                        pestImage.src = e.target.result;
+                        
+                        // Simulate API response with pest data
+                        simulatePestDetection(file);
+                        
+                        // Add to history
+                        addToHistory(e.target.result, "New Pest Detection", new Date().toLocaleDateString());
+                    }, 3000);
+                };
+                reader.readAsDataURL(file);
+            }
+            
+            function simulatePestDetection(file) {
+                // This is a simulation - replace with actual API response
+                const pests = [
+                    {
+                        name: "Aphids",
+                        confidence: "92%",
+                        crop: "Tomato",
+                        treatment: "Apply neem oil spray every 7 days. Use insecticidal soap for severe infestations.",
+                        prevention: "Introduce beneficial insects like ladybugs. Remove affected leaves promptly."
+                    },
+                    {
+                        name: "Leaf Miner",
+                        confidence: "85%",
+                        crop: "Potato",
+                        treatment: "Remove and destroy affected leaves. Use spinosad-based organic insecticide.",
+                        prevention: "Use floating row covers. Practice crop rotation."
+                    },
+                    {
+                        name: "Powdery Mildew",
+                        confidence: "88%",
+                        crop: "Cucumber",
+                        treatment: "Apply sulfur or potassium bicarbonate sprays. Milk spray (1:9 ratio with water) can be effective.",
+                        prevention: "Ensure good air circulation. Avoid overhead watering."
+                    },
+                    {
+                        name: "Fruit Borer",
+                        confidence: "90%",
+                        crop: "Tomato",
+                        treatment: "Apply neem seed kernel extract. Use pheromone traps for monitoring.",
+                        prevention: "Remove and destroy infected fruits. Practice deep summer plowing."
+                    }
+                ];
+                
+                // Select a random pest for demonstration
+                const randomPest = pests[Math.floor(Math.random() * pests.length)];
+                
+                // Update UI with detection results
+                pestName.textContent = randomPest.name;
+                confidence.textContent = randomPest.confidence;
+                affectedCrop.textContent = randomPest.crop;
+                treatment.textContent = randomPest.treatment;
+                prevention.textContent = randomPest.prevention;
+            }
+            
+            function addToHistory(imageSrc, name, date) {
+                // Create a new history card
+                const historyCard = document.createElement('div');
+                historyCard.className = 'history-card';
+                
+                historyCard.innerHTML = `
+                    <img src="${imageSrc}" alt="Previous detection" class="history-image">
+                    <div class="history-content">
+                        <h3>${name}</h3>
+                        <p class="history-date">Detected on: ${date}</p>
+                        <p>${affectedCrop.textContent} - ${confidence.textContent} confidence</p>
+                    </div>
+                `;
+                
+                // Add to the beginning of history grid
+                historyGrid.insertBefore(historyCard, historyGrid.firstChild);
+            }
+            
+            // Backend integration example (replace with your actual API endpoint)
+            async function uploadToBackend(imageFile) {
+                const formData = new FormData();
+                formData.append('image', imageFile);
+                
+                try {
+                    // Replace with your actual API endpoint
+                    const response = await fetch('https://your-backend.com/api/pest-detection', {
+                        method: 'POST',
+                        body: formData
+                    });
+                    
+                    if (!response.ok) {
+                        throw new Error('Network response was not ok');
+                    }
+                    
+                    const data = await response.json();
+                    return data;
+                } catch (error) {
+                    console.error('Error uploading image:', error);
+                    // Fallback to simulated response if backend fails
+                    return simulatePestDetection(imageFile);
+                }
+            }
+        });
+    </script>
+</body>
+</html>
